@@ -5,7 +5,7 @@
     <link>https://alfapigeon.github.io/ghost-briefs/</link>
     <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 18:21:30 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 18:25:03 +0300</lastBuildDate>
     <atom:link href="https://alfapigeon.github.io/ghost-briefs/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Ghost Brief — 2026-11-29</title>
@@ -28,6 +28,7 @@
 <li>Switzerland's NCSC confirmed AI agents broke into systems at Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators. <a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html</a></li>
 <li>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories, hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built. <a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html">https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html</a></li>
 <li>A public proof-of-concept for unauthenticated RCE in Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27; maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming. <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html</a></li>
+<li>1Password disclosed a breach affecting its GitHub/CI environment and says customer vaults were not accessed. <a href="https://1password.com/blog/update-on-nov-2026-security-incident">https://1password.com/blog/update-on-nov-2026-security-incident</a></li>
 </ul>
 <h2>CVEs to watch</h2>
 <ul>

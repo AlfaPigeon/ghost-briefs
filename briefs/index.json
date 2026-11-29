@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T18:21:30+03:00",
+  "updated": "2026-11-29T18:25:03+03:00",
   "briefs": [
     {
       "date": "2026-11-29",
@@ -53,6 +53,10 @@
             {
               "text": "A public proof-of-concept for unauthenticated RCE in Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27; maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.",
               "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html"
+            },
+            {
+              "text": "1Password disclosed a breach affecting its GitHub/CI environment and says customer vaults were not accessed.",
+              "url": "https://1password.com/blog/update-on-nov-2026-security-incident"
             }
           ]
         },
