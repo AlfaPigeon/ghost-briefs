@@ -5,7 +5,7 @@
     <link>https://alfapigeon.github.io/ghost-briefs/</link>
     <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 18:50:29 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 19:06:52 +0300</lastBuildDate>
     <atom:link href="https://alfapigeon.github.io/ghost-briefs/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Ghost Brief — 2026-11-29</title>
@@ -15,27 +15,27 @@
       <description><![CDATA[<p><a href="https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29.html">Open styled brief →</a></p>
 <h3>⚡ Agent products</h3>
 <ul>
-<li><strong>Instinct runs a family agent inside iMessage/WhatsApp</strong><br>That pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.<br><a href="https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/">techcrunch.com →</a></li>
-<li><strong>MyClaw.ai reportedly hit 1.1M users in seven months</strong><br>Selling ready-made role-specific agent teams on always-on cloud computers.<br><a href="https://myclaw.ai/">myclaw.ai →</a></li>
+<li><strong>Instinct runs a family agent inside iMessage/WhatsApp</strong><br>That pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.<br><a href="https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/" rel="nofollow noreferrer">techcrunch.com →</a></li>
+<li><strong>MyClaw.ai reportedly hit 1.1M users in seven months</strong><br>Selling ready-made role-specific agent teams on always-on cloud computers.<br><a href="https://myclaw.ai/" rel="nofollow noreferrer">myclaw.ai →</a></li>
 </ul>
 <h3>🧠 AI/ML</h3>
 <ul>
-<li><strong>Levent Alpöge used Claude to produce a Lean proof</strong><br>Of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.<br><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">leanprover-community.github.io →</a></li>
-<li><strong>Stanford Hazy's "Plato's Key" moves facts</strong><br>Between 12 frozen LLMs with one rotation plus a scale, no weight updates.<br><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">hazyresearch.stanford.edu →</a></li>
-<li><strong>HN's top AI thread</strong><br>How you frame a task changes how Claude Code behaves.<br><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">xinyadu.github.io →</a></li>
+<li><strong>Levent Alpöge used Claude to produce a Lean proof</strong><br>Of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.<br><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="nofollow noreferrer">leanprover-community.github.io →</a></li>
+<li><strong>Stanford Hazy's "Plato's Key" moves facts</strong><br>Between 12 frozen LLMs with one rotation plus a scale, no weight updates.<br><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" rel="nofollow noreferrer">hazyresearch.stanford.edu →</a></li>
+<li><strong>HN's top AI thread</strong><br>How you frame a task changes how Claude Code behaves.<br><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="nofollow noreferrer">xinyadu.github.io →</a></li>
 </ul>
 <h3>🛡️ Security tech</h3>
 <ul>
-<li><strong>Switzerland's NCSC confirmed AI agents broke into systems</strong><br>At Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.<br><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">thehackernews.com →</a></li>
-<li><strong>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories</strong><br>Hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.<br><a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html">thehackernews.com →</a></li>
-<li><strong>A public proof-of-concept for unauthenticated RCE</strong><br>In Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27<br>Maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.<br><a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">thehackernews.com →</a></li>
-<li><strong>1Password disclosed a breach</strong><br>Affecting its GitHub/CI environment and says customer vaults were not accessed.<br><a href="https://1password.com/blog/update-on-nov-2026-security-incident">1password.com →</a></li>
+<li><strong>Switzerland's NCSC confirmed AI agents broke into systems</strong><br>At Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.<br><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
+<li><strong>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories</strong><br>Hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.<br><a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
+<li><strong>A public proof-of-concept for unauthenticated RCE</strong><br>In Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27<br>Maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.<br><a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
+<li><strong>1Password disclosed a breach</strong><br>Affecting its GitHub/CI environment and says customer vaults were not accessed.<br><a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="nofollow noreferrer">1password.com →</a></li>
 </ul>
 <h3>⚠️ CVEs to watch</h3>
 <ul>
-<li><strong>NFS2ROOT pre-auth heap overflow</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362">CVE-2026-99362</a><br>Critical (CVSS 9.8)<br>Linux kernel NFS server<br>A reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root<br>Action: Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.<br><a href="https://www.openwall.com/lists/oss-security/2026/11/28/2">openwall.com →</a></li>
-<li><strong>Drupal Core installer access bypass</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">CVE-2026-136716</a><br>Critical<br>Drupal Core<br>Actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state<br>Action: Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.<br><a href="https://www.drupal.org/sa-core-2026-019">drupal.org →</a></li>
-<li><strong>GeoServer unauthenticated remote code execution</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705">CVE-2026-120705</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243">CVE-2026-129243</a><br>High (CVSS 8.6 / 8.8)<br>GeoServer<br>Actively exploited and can be chained to unauthenticated remote code execution<br>Action: Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.<br><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">thehackernews.com →</a></li>
+<li><strong>NFS2ROOT pre-auth heap overflow</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" rel="nofollow noreferrer">CVE-2026-99362</a><br>Critical (CVSS 9.8)<br>Linux kernel NFS server<br>A reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root<br>Action: Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.<br><a href="https://www.openwall.com/lists/oss-security/2026/11/28/2" rel="nofollow noreferrer">openwall.com →</a></li>
+<li><strong>Drupal Core installer access bypass</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="nofollow noreferrer">CVE-2026-136716</a><br>Critical<br>Drupal Core<br>Actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state<br>Action: Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.<br><a href="https://www.drupal.org/sa-core-2026-019" rel="nofollow noreferrer">drupal.org →</a></li>
+<li><strong>GeoServer unauthenticated remote code execution</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="nofollow noreferrer">CVE-2026-120705</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="nofollow noreferrer">CVE-2026-129243</a><br>High (CVSS 8.6 / 8.8)<br>GeoServer<br>Actively exploited and can be chained to unauthenticated remote code execution<br>Action: Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.<br><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
 </ul>]]></description>
     </item>
   </channel>

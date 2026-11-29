@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 _preview.html
+briefs/*.md
+briefs/index.json

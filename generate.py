@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build feed.xml, briefs/index.json, and per-brief HTML pages."""
+"""Build encrypted brief pages, briefs/index.enc, feed.xml, and robots.txt."""
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import os
@@ -62,7 +63,10 @@ CUT_BEFORE = {
 }
 
 ROOT = Path(__file__).resolve().parent
-BRIEFS_DIR = ROOT / "briefs"
+REPO_BRIEFS_DIR = ROOT / "briefs"
+PRIVATE_DIR = Path(os.environ.get("GHOST_BRIEFS_PRIVATE", "/workspace/ghost-briefs-private"))
+PRIVATE_BRIEFS_DIR = PRIVATE_DIR / "briefs"
+KEY_PATH = Path(os.environ.get("GHOST_BRIEFS_SITE_KEY", str(PRIVATE_DIR / "site.key")))
 
 
 def section_id(name: str) -> str:
@@ -102,6 +106,14 @@ def parse_item_line(raw: str) -> dict:
         item["url"] = url
     chunk = chunk_item(text)
     item["headline"] = chunk["headline"]
+    item["parts"] = chunk["parts"]
+    item["cves"] = chunk["cves"]
+    item["severity"] = chunk["severity"]
+    item["product"] = chunk["product"]
+    item["action"] = chunk["action"]
+    item["is_cve"] = chunk["is_cve"]
+    if url:
+        item["source"] = source_label(url)
     return item
 
 
@@ -461,7 +473,7 @@ def preview_item(item: dict) -> str:
     if chunk["is_cve"]:
         for cve in chunk["cves"]:
             nvd = f"https://nvd.nist.gov/vuln/detail/{cve['id']}"
-            line = f'<a href="{html.escape(nvd, quote=True)}">{html.escape(cve["id"])}</a>'
+            line = f'<a href="{html.escape(nvd, quote=True)}" rel="nofollow noreferrer">{html.escape(cve["id"])}</a>'
             bits.append(line)
         if chunk["severity"]:
             scores = [c["cvss"] for c in chunk["cves"] if c.get("cvss")]
@@ -482,7 +494,7 @@ def preview_item(item: dict) -> str:
     if item.get("url"):
         safe = html.escape(item["url"], quote=True)
         label = html.escape(source_label(item["url"]))
-        bits.append(f'<a href="{safe}">{label} →</a>')
+        bits.append(f'<a href="{safe}" rel="nofollow noreferrer">{label} →</a>')
     return "<br>".join(bits)
 
 
@@ -585,217 +597,254 @@ def short_date(date_str: str) -> str:
     return d.strftime("%d %b %Y").lstrip("0")
 
 
+
+
+def load_key() -> bytes:
+    if not KEY_PATH.is_file():
+        print(
+            f"error: site key missing ({KEY_PATH}); refusing to generate",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    key = KEY_PATH.read_bytes()
+    stripped = key.strip()
+    if len(stripped) == 64 and re.fullmatch(rb"[0-9a-fA-F]{64}", stripped):
+        key = bytes.fromhex(stripped.decode("ascii"))
+    if len(key) != 32:
+        print(
+            f"error: site key must be 32 raw bytes (got {len(key)})",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    return key
+
+
+def encrypt_payload(obj: object, key: bytes) -> dict:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    iv = os.urandom(12)
+    plain = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ct = AESGCM(key).encrypt(iv, plain, None)
+    return {
+        "v": 1,
+        "alg": "A256GCM",
+        "iv": base64.b64encode(iv).decode("ascii"),
+        "ct": base64.b64encode(ct).decode("ascii"),
+    }
+
+
+def write_key_js(path: Path, key: bytes) -> None:
+    mask = os.urandom(32)
+    masked = bytes(a ^ b for a, b in zip(key, mask))
+    a = ",".join(str(b) for b in masked)
+    b = ",".join(str(b) for b in mask)
+    path.write_text(
+        "(() => {\n"
+        f"  const _a = [{a}];\n"
+        f"  const _b = [{b}];\n"
+        "  window.__loadKey = async () => {\n"
+        "    const raw = new Uint8Array(32);\n"
+        "    for (let i = 0; i < 32; i += 1) raw[i] = _a[i] ^ _b[i];\n"
+        '    return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);\n'
+        "  };\n"
+        "})();\n",
+        encoding="utf-8",
+    )
+
+
 def font_links() -> str:
-    return f"""  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="{SITE}/assets/style.css">"""
+    return (
+        '  <link rel="preconnect" href="https://fonts.googleapis.com">\n'
+        '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+        '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">\n'
+    )
 
 
-def render_brief_page(brief: dict, prev_brief: dict | None, next_brief: dict | None) -> str:
-    date = brief["date"]
-    title = brief["title"]
-    when = display_date(date)
-    sections_html = []
-    for section in brief["sections"]:
-        sid = section.get("id") or "other"
-        count = len(section["items"])
-        noun = "item" if count == 1 else "items"
-        emoji = section_emoji(section)
-        cards = [render_card(item) for item in section["items"]]
-        sections_html.append(
-            f'''    <section class="brief-section sec-{html.escape(sid)}">
-      <details class="section-toggle" open>
-        <summary class="section-toggle-btn" aria-expanded="true">
-          <span class="section-icon" aria-hidden="true">{emoji}</span>
-          <span class="section-name">{html.escape(section["name"])}</span>
-          <span class="count">{count} {noun}</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="cards">
-{chr(10).join(cards)}
-        </div>
-      </details>
-    </section>'''
-        )
-
-    older, newer = prev_brief, next_brief
-    if older:
-        older_html = (
-            f'<a href="{SITE}/briefs/{html.escape(older["date"], quote=True)}.html" rel="prev">'
-            f'← {html.escape(short_date(older["date"]))}</a>'
-        )
-    else:
-        older_html = '<span class="gone">← No earlier brief</span>'
-    if newer:
-        newer_html = (
-            f'<a href="{SITE}/briefs/{html.escape(newer["date"], quote=True)}.html" rel="next">'
-            f'{html.escape(short_date(newer["date"]))} →</a>'
-        )
-    else:
-        newer_html = '<span class="gone">No later brief →</span>'
-    nav = f"""    <nav class="day-nav" aria-label="Other days">
-      {older_html}
-      <a href="{SITE}/">All briefs</a>
-      {newer_html}
-    </nav>"""
-
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)}</title>
-  <meta name="description" content="Ghost Daily Brief for {html.escape(when)}.">
-  <link rel="alternate" type="application/rss+xml" title="Ghost Daily Brief" href="{SITE}/feed.xml">
-{font_links()}
-</head>
-<body>
-  <a class="skip" href="{SITE}/briefs/{html.escape(date, quote=True)}.html#brief">Skip to brief</a>
-  <div class="wrap">
-    <header class="site-header">
-      <div>
-        <p class="page-kicker"><a href="{SITE}/">← All briefs</a></p>
-        <p class="eyebrow">{html.escape(when)}</p>
-        <div class="brief-hero">
-          <h1 id="brief">{html.escape(title)}</h1>
-        </div>
-      </div>
-      <div class="header-actions">
-        <a class="btn" href="{SITE}/feed.xml">RSS feed</a>
-      </div>
-    </header>
-    <div class="section-toolbar">
-      <button type="button" class="btn btn-ghost" id="toggle-all" aria-pressed="true">Collapse all</button>
-    </div>
-{chr(10).join(sections_html)}
-{nav}
-    <footer class="site-footer">Public brief. Private notes stay off this site.</footer>
-  </div>
-  <script src="{SITE}/assets/brief.js"></script>
-</body>
-</html>
-"""
+def shell_html(envelope: dict) -> str:
+    payload = json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))
+    css = f"{SITE}/assets/style.css"
+    key_js = f"{SITE}/assets/k.js"
+    boot_js = f"{SITE}/assets/boot.js"
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '  <meta charset="utf-8">\n'
+        '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        "  <title>•••</title>\n"
+        '  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">\n'
+        '  <meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">\n'
+        '  <meta name="referrer" content="no-referrer">\n'
+        '  <link rel="alternate" type="application/rss+xml" title="RSS" '
+        f'href="{html.escape(FEED_URL, quote=True)}">\n'
+        f"{font_links()}"
+        f'  <link rel="stylesheet" href="{html.escape(css, quote=True)}">\n'
+        "</head>\n"
+        "<body>\n"
+        '  <div id="loader" class="loader" role="status" aria-live="polite">\n'
+        '    <p class="loader-mark">•••</p>\n'
+        '    <p class="loader-text">decrypting…</p>\n'
+        "  </div>\n"
+        '  <div id="app" hidden></div>\n'
+        '  <script type="application/json" id="payload">'
+        f"{html.escape(payload, quote=False)}</script>\n"
+        f'  <script src="{html.escape(key_js, quote=True)}"></script>\n'
+        f'  <script src="{html.escape(boot_js, quote=True)}"></script>\n'
+        '  <noscript><p class="loader-text">This page needs JavaScript.</p></noscript>\n'
+        "</body>\n"
+        "</html>\n"
+    )
 
 
-def load_catalog(path: Path) -> list[dict]:
-    if not path.is_file():
-        return []
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return []
-    if isinstance(data, list):
-        return data
-    return data.get("briefs") or []
+def write_robots(path: Path) -> None:
+    path.write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
 
-def iso_now(now: datetime) -> str:
-    return now.isoformat(timespec="seconds")
+def strip_plaintext_sources() -> None:
+    for md in REPO_BRIEFS_DIR.glob("*.md"):
+        md.unlink()
+    leftover = REPO_BRIEFS_DIR / "index.json"
+    if leftover.exists():
+        leftover.unlink()
 
 
-def write_feed(feed_path: Path, briefs: list[dict], old_items: list[dict], now: datetime) -> None:
-    by_date = {}
-    for item in old_items:
+def write_feed(feed_file: Path, briefs: list[dict], now: datetime) -> None:
+    existing = parse_existing_feed(feed_file)
+    existing_by_date = {}
+    for item in existing:
         d = date_from_item(item)
         if d:
-            by_date[d] = item
+            existing_by_date[d] = item
+    kept = briefs[:MAX_ITEMS]
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "  <channel>",
         "    <title>Ghost Daily Brief</title>",
-        f"    <link>{SITE}/</link>",
+        f"    <link>{xml_escape(SITE)}/</link>",
         "    <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>",
         "    <language>en</language>",
         f"    <lastBuildDate>{xml_escape(format_datetime(now))}</lastBuildDate>",
-        f'    <atom:link href="{FEED_URL}" rel="self" type="application/rss+xml"/>',
+        f'    <atom:link href="{xml_escape(FEED_URL)}" rel="self" type="application/rss+xml"/>',
     ]
-    for brief in briefs[:MAX_ITEMS]:
+    for brief in kept:
         date = brief["date"]
-        link = f"{SITE}/briefs/{date}.html"
+        page = f"{SITE}/briefs/{date}.html"
         guid = f"{SITE}/briefs/{date}"
-        item = {
-            "title": brief["title"],
-            "link": link,
-            "guid": guid,
-            "pubDate": pubdate_for(date, by_date.get(date), now),
-            "description": preview_html(brief),
-        }
-        lines.extend(
-            [
-                "    <item>",
-                f"      <title>{xml_escape(item['title'])}</title>",
-                f"      <link>{xml_escape(item['link'])}</link>",
-                f'      <guid isPermaLink="false">{xml_escape(item["guid"])}</guid>',
-                f"      <pubDate>{xml_escape(item['pubDate'])}</pubDate>",
-                f"      <description><![CDATA[{cdata(item['description'])}]]></description>",
-                "    </item>",
-            ]
-        )
-    lines.extend(["  </channel>", "</rss>", ""])
-    feed_path.write_text("\n".join(lines), encoding="utf-8")
+        pub = pubdate_for(date, existing_by_date.get(date), now)
+        desc = preview_html(brief)
+        lines += [
+            "    <item>",
+            f"      <title>{xml_escape(brief['title'])}</title>",
+            f"      <link>{xml_escape(page)}</link>",
+            f'      <guid isPermaLink="false">{xml_escape(guid)}</guid>',
+            f"      <pubDate>{xml_escape(pub)}</pubDate>",
+            f"      <description><![CDATA[{cdata(desc)}]]></description>",
+            "    </item>",
+        ]
+    lines += ["  </channel>", "</rss>", ""]
+    feed_file.write_text("\n".join(lines), encoding="utf-8")
 
 
-def main() -> int:
-    title = os.environ["GHOST_BRIEF_TITLE"]
-    date_str = os.environ["GHOST_BRIEF_DATE"]
-    md_path = Path(os.environ["GHOST_BRIEF_MD"])
-    feed_path = Path(os.environ.get("GHOST_BRIEF_FEED") or ROOT / "feed.xml")
-    md_text = md_path.read_text(encoding="utf-8").strip() + "\n"
-    now = datetime.now(ISTANBUL)
+def neighbors(briefs: list[dict], date: str) -> tuple[dict | None, dict | None]:
+    # briefs are newest-first. prev = older, next = newer
+    dates = [b["date"] for b in briefs]
+    try:
+        i = dates.index(date)
+    except ValueError:
+        return None, None
+    newer = briefs[i - 1] if i > 0 else None
+    older = briefs[i + 1] if i + 1 < len(briefs) else None
+    def slim(b: dict | None) -> dict | None:
+        if not b:
+            return None
+        return {"date": b["date"], "title": b["title"]}
+    return slim(older), slim(newer)
 
-    today = {
-        "date": date_str,
-        "title": title,
-        "url": f"briefs/{date_str}.html",
-        "sections": parse_markdown(md_text),
-    }
 
-    catalog_path = BRIEFS_DIR / "index.json"
-    catalog = [b for b in load_catalog(catalog_path) if b.get("date") != date_str]
-
-    known = {date_str} | {b.get("date") for b in catalog}
-    for md in sorted(BRIEFS_DIR.glob("*.md"), reverse=True):
-        other_date = md.stem
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", other_date) or other_date in known:
+def load_briefs() -> dict[str, dict]:
+    PRIVATE_BRIEFS_DIR.mkdir(parents=True, exist_ok=True)
+    found: dict[str, dict] = {}
+    for md in sorted(PRIVATE_BRIEFS_DIR.glob("*.md")):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", md.name):
             continue
-        catalog.append(
-            {
-                "date": other_date,
-                "title": f"Ghost Brief — {other_date}",
-                "url": f"briefs/{other_date}.html",
-                "sections": parse_markdown(md.read_text(encoding="utf-8")),
-            }
+        date = md.stem
+        text = md.read_text(encoding="utf-8")
+        found[date] = {
+            "date": date,
+            "title": f"Ghost Brief — {date}",
+            "sections": parse_markdown(text),
+        }
+    env_md = os.environ.get("GHOST_BRIEF_MD")
+    if env_md:
+        md_path = Path(env_md)
+        if not md_path.is_file():
+            print(f"error: markdown file not found: {md_path}", file=sys.stderr)
+            sys.exit(1)
+        date = os.environ.get("GHOST_BRIEF_DATE") or md_path.stem
+        title = os.environ.get("GHOST_BRIEF_TITLE") or f"Ghost Brief — {date}"
+        found[date] = {
+            "date": date,
+            "title": title,
+            "sections": parse_markdown(md_path.read_text(encoding="utf-8")),
+        }
+    return found
+
+
+def main() -> None:
+    key = load_key()
+    now = datetime.now(ISTANBUL)
+    by_date = load_briefs()
+    if not by_date:
+        print(
+            f"error: no briefs found in {PRIVATE_BRIEFS_DIR}",
+            file=sys.stderr,
         )
-        known.add(other_date)
+        sys.exit(1)
+    briefs = [by_date[d] for d in sorted(by_date, reverse=True)]
 
-    catalog = [today] + catalog
-    catalog.sort(key=lambda b: b["date"], reverse=True)
-    catalog = catalog[:MAX_ITEMS]
+    assets = ROOT / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    REPO_BRIEFS_DIR.mkdir(parents=True, exist_ok=True)
+    write_key_js(assets / "k.js", key)
+    write_robots(ROOT / "robots.txt")
 
-    BRIEFS_DIR.mkdir(parents=True, exist_ok=True)
-    payload = {"updated": iso_now(now), "briefs": catalog}
-    catalog_path.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+    catalog = {
+        "page": "archive",
+        "title": "Ghost Daily Brief",
+        "updated": now.isoformat(timespec="seconds"),
+        "briefs": briefs,
+    }
+    catalog_env = encrypt_payload(catalog, key)
+    (REPO_BRIEFS_DIR / "index.enc").write_text(
+        json.dumps(catalog_env, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
+    (ROOT / "index.html").write_text(shell_html(catalog_env), encoding="utf-8")
 
-    for i, brief in enumerate(catalog):
-        newer = catalog[i - 1] if i > 0 else None
-        older = catalog[i + 1] if i + 1 < len(catalog) else None
-        page = render_brief_page(brief, prev_brief=older, next_brief=newer)
-        (BRIEFS_DIR / f"{brief['date']}.html").write_text(page, encoding="utf-8")
+    # Drop stale encrypted pages whose markdown is gone.
+    keep_html = {f"{b['date']}.html" for b in briefs}
+    for html_path in REPO_BRIEFS_DIR.glob("*.html"):
+        if html_path.name not in keep_html:
+            html_path.unlink()
 
-    old_items = parse_existing_feed(feed_path)
-    write_feed(feed_path, catalog, old_items, now)
+    for i, brief in enumerate(briefs):
+        older, newer = neighbors(briefs, brief["date"])
+        payload = {
+            "page": "brief",
+            "title": brief["title"],
+            "brief": brief,
+            "prev": older,
+            "next": newer,
+        }
+        page = REPO_BRIEFS_DIR / f"{brief['date']}.html"
+        page.write_text(shell_html(encrypt_payload(payload, key)), encoding="utf-8")
 
-    existed = any(date_from_item(it) == date_str for it in old_items)
-    action = "replaced" if existed else "added"
-    print(f"{action} item for {date_str}: {title}")
-    print(f"items in feed: {min(len(catalog), MAX_ITEMS)}")
-    return 0
+    feed_file = Path(os.environ.get("GHOST_BRIEF_FEED") or (ROOT / "feed.xml"))
+    write_feed(feed_file, briefs, now)
+    strip_plaintext_sources()
+    print(f"Wrote {len(briefs)} encrypted brief(s), index.enc, feed, and robots.txt")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
