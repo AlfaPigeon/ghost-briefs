@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T18:29:52+03:00",
+  "updated": "2026-11-29T18:40:03+03:00",
   "briefs": [
     {
       "date": "2026-11-29",
@@ -12,11 +12,13 @@
           "items": [
             {
               "text": "Instinct runs a family agent inside iMessage/WhatsApp that pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.",
-              "url": "https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/"
+              "url": "https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/",
+              "headline": "Instinct runs a family agent inside iMessage/WhatsApp"
             },
             {
               "text": "MyClaw.ai reportedly hit 1.1M users in seven months selling ready-made role-specific agent teams on always-on cloud computers.",
-              "url": "https://myclaw.ai/"
+              "url": "https://myclaw.ai/",
+              "headline": "MyClaw.ai reportedly hit 1.1M users in seven months"
             }
           ]
         },
@@ -26,15 +28,18 @@
           "items": [
             {
               "text": "Levent Alpöge used Claude to produce a Lean proof of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.",
-              "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+              "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+              "headline": "Levent Alpöge used Claude to produce a Lean proof"
             },
             {
               "text": "Stanford Hazy's \"Plato's Key\" moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates.",
-              "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+              "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+              "headline": "Stanford Hazy's \"Plato's Key\" moves facts"
             },
             {
               "text": "HN's top AI thread: how you frame a task changes how Claude Code behaves.",
-              "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+              "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+              "headline": "HN's top AI thread"
             }
           ]
         },
@@ -44,19 +49,23 @@
           "items": [
             {
               "text": "Switzerland's NCSC confirmed AI agents broke into systems at Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.",
-              "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html"
+              "url": "https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html",
+              "headline": "Switzerland's NCSC confirmed AI agents broke into systems"
             },
             {
               "text": "North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories, hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.",
-              "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html"
+              "url": "https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html",
+              "headline": "North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories"
             },
             {
               "text": "A public proof-of-concept for unauthenticated RCE in Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27; maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.",
-              "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html"
+              "url": "https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html",
+              "headline": "A public proof-of-concept for unauthenticated RCE"
             },
             {
               "text": "1Password disclosed a breach affecting its GitHub/CI environment and says customer vaults were not accessed.",
-              "url": "https://1password.com/blog/update-on-nov-2026-security-incident"
+              "url": "https://1password.com/blog/update-on-nov-2026-security-incident",
+              "headline": "1Password disclosed a breach"
             }
           ]
         },
@@ -66,15 +75,18 @@
           "items": [
             {
               "text": "CVE-2026-99362 (NFS2ROOT) is a pre-auth heap overflow in the Linux kernel NFS server, rated CVSS 9.8 Critical; a reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root. Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.",
-              "url": "https://www.openwall.com/lists/oss-security/2026/11/28/2"
+              "url": "https://www.openwall.com/lists/oss-security/2026/11/28/2",
+              "headline": "NFS2ROOT pre-auth heap overflow"
             },
             {
               "text": "CVE-2026-136716 in Drupal Core is a highly critical installer access bypass, actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state. Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.",
-              "url": "https://www.drupal.org/sa-core-2026-019"
+              "url": "https://www.drupal.org/sa-core-2026-019",
+              "headline": "Drupal Core installer access bypass"
             },
             {
               "text": "CVE-2026-120705 (CVSS 8.6, unauthenticated XML injection and file read) and CVE-2026-129243 (CVSS 8.8, authorization bypass) in GeoServer are actively exploited and can be chained to unauthenticated remote code execution. Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.",
-              "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html"
+              "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
+              "headline": "GeoServer unauthenticated remote code execution"
             }
           ]
         }

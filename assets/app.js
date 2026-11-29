@@ -36,14 +36,22 @@
     for (const section of brief.sections || []) {
       bits.push(section.name, section.id);
       for (const item of section.items || []) {
-        bits.push(item.text || "", item.url || "");
+        bits.push(item.headline || "", item.text || "", item.url || "");
       }
     }
     return bits.join(" ").toLowerCase();
   };
 
   const selectedFilters = () =>
-    chips.filter((c) => c.getAttribute("aria-pressed") === "true").map((c) => c.dataset.filter);
+    chips
+      .filter((c) => c.dataset.filter !== "all" && c.getAttribute("aria-pressed") === "true")
+      .map((c) => c.dataset.filter);
+
+  const setAllActive = () => {
+    for (const chip of chips) {
+      chip.setAttribute("aria-pressed", chip.dataset.filter === "all" ? "true" : "false");
+    }
+  };
 
   const render = (briefs) => {
     const q = (search?.value || "").trim().toLowerCase();
@@ -101,10 +109,10 @@
       if (chipWrap.childElementCount) a.append(chipWrap);
 
       const first = (brief.sections || []).flatMap((s) => s.items || [])[0];
-      if (first && first.text) {
+      if (first && (first.headline || first.text)) {
         const lead = document.createElement("p");
         lead.className = "teaser-lead";
-        lead.textContent = first.text;
+        lead.textContent = first.headline || first.text;
         a.append(lead);
       }
 
@@ -116,8 +124,15 @@
     search?.addEventListener("input", () => render(briefs));
     for (const chip of chips) {
       chip.addEventListener("click", () => {
-        const on = chip.getAttribute("aria-pressed") === "true";
-        chip.setAttribute("aria-pressed", on ? "false" : "true");
+        if (chip.dataset.filter === "all") {
+          setAllActive();
+        } else {
+          const on = chip.getAttribute("aria-pressed") === "true";
+          chip.setAttribute("aria-pressed", on ? "false" : "true");
+          const any = selectedFilters().length > 0;
+          const allChip = chips.find((c) => c.dataset.filter === "all");
+          allChip?.setAttribute("aria-pressed", any ? "false" : "true");
+        }
         render(briefs);
       });
     }

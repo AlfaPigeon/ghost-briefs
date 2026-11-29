@@ -1,7 +1,7 @@
 :root {
   --bg: #141619;
   --fg: #f4f4f0;
-  --muted: rgba(244, 244, 240, 0.64);
+  --muted: rgba(244, 244, 240, 0.68);
   --faint: rgba(244, 244, 240, 0.1);
   --card: #1b1d21;
   --tangerine: #ff5a26;
@@ -15,7 +15,7 @@
   --font-head: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --max: 52rem;
+  --max: 68ch;
   --radius: 0.85rem;
 }
 
@@ -38,8 +38,8 @@ body {
     var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.6;
+  font-size: 1.06rem;
+  line-height: 1.75;
 }
 
 a {
@@ -54,6 +54,15 @@ a:hover {
 :focus-visible {
   outline: 2px solid var(--volt);
   outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 .skip {
@@ -118,7 +127,7 @@ a:hover {
 .lede {
   margin: 0.7rem 0 0;
   color: var(--muted);
-  max-width: 28rem;
+  max-width: 36ch;
 }
 
 .header-actions {
@@ -160,6 +169,7 @@ a:hover {
   color: var(--fg);
   border-color: rgba(244, 244, 240, 0.28);
   filter: none;
+  background: rgba(244, 244, 240, 0.05);
 }
 
 .btn.is-copied {
@@ -196,18 +206,21 @@ a:hover {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .chip {
-  border: 1px solid var(--faint);
+  --chip: var(--fg);
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--chip) 55%, var(--faint));
   border-radius: 999px;
   background: transparent;
   color: var(--fg);
-  padding: 0.35rem 0.75rem;
+  padding: 0.4rem 0.85rem;
   font-family: var(--font-body);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -218,18 +231,36 @@ a:hover {
   height: 0.45rem;
   margin-right: 0.4rem;
   border-radius: 50%;
-  background: var(--chip, var(--fg));
+  background: var(--chip);
   vertical-align: 0.05rem;
 }
 
+.chip-all { --chip: var(--fg); }
 .chip[data-filter="agents"] { --chip: var(--agents); }
 .chip[data-filter="aiml"] { --chip: var(--aiml); }
 .chip[data-filter="vr"] { --chip: var(--vr); }
 .chip[data-filter="security"] { --chip: var(--security); }
 
 .chip[aria-pressed="true"] {
-  border-color: color-mix(in srgb, var(--chip) 70%, white 10%);
-  background: color-mix(in srgb, var(--chip) 16%, transparent);
+  background: var(--chip);
+  border-color: var(--chip);
+  color: #141619;
+}
+
+.chip[data-filter="aiml"][aria-pressed="true"] {
+  color: #f4f4f0;
+}
+
+.chip[data-filter="aiml"][aria-pressed="true"]::before {
+  background: #f4f4f0;
+}
+
+.chip[aria-pressed="true"]::before {
+  background: #141619;
+}
+
+.chip:hover {
+  border-color: var(--chip);
 }
 
 .results-meta {
@@ -241,12 +272,12 @@ a:hover {
 
 .archive {
   display: grid;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 
 .brief-teaser {
   display: block;
-  padding: 1.1rem 1.15rem 1.15rem;
+  padding: 1.15rem 1.2rem 1.25rem;
   border: 1px solid var(--faint);
   border-radius: var(--radius);
   background: var(--card);
@@ -274,6 +305,7 @@ a:hover {
   font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .teaser-chips {
@@ -310,7 +342,7 @@ a:hover {
 .tag-other { --chip: var(--other); }
 
 .teaser-lead {
-  margin: 0.65rem 0 0;
+  margin: 0.7rem 0 0;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -337,7 +369,7 @@ a:hover {
 }
 
 .brief-hero {
-  margin: 1rem 0 1.75rem;
+  margin: 1rem 0 0;
 }
 
 .brief-hero h1 {
@@ -345,7 +377,13 @@ a:hover {
   font-family: var(--font-head);
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.15;
+}
+
+.section-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 1.25rem 0 0.85rem;
 }
 
 .day-nav {
@@ -353,7 +391,7 @@ a:hover {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  margin: 2rem 0 0;
+  margin: 2.25rem 0 0;
   padding-top: 1.25rem;
   border-top: 1px solid var(--faint);
   font-family: var(--font-mono);
@@ -374,10 +412,10 @@ a:hover {
 }
 
 section.brief-section {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
 }
 
-.brief-section details {
+.section-toggle {
   border: 1px solid var(--faint);
   border-left: 3px solid var(--section, var(--faint));
   border-radius: var(--radius);
@@ -391,52 +429,131 @@ section.brief-section {
 .sec-security { --section: var(--security); }
 .sec-other { --section: var(--other); }
 
-.brief-section summary {
-  cursor: pointer;
-  list-style: none;
+.section-toggle-btn {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
+  gap: 0.7rem;
+  width: 100%;
+  min-height: 3.15rem;
+  padding: 0.85rem 1.05rem;
+  cursor: pointer;
+  list-style: none;
   font-family: var(--font-head);
   font-size: 1.15rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
 }
 
-.brief-section summary::-webkit-details-marker {
+.section-toggle-btn::-webkit-details-marker {
   display: none;
 }
 
-.brief-section summary .count {
+.section-toggle-btn:hover {
+  background: color-mix(in srgb, var(--section) 10%, transparent);
+}
+
+.section-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.section-toggle-btn .count {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--muted);
+  margin-left: 0.15rem;
+}
+
+.chevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--fg);
+  border-bottom: 2px solid var(--fg);
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+
+.section-toggle:not([open]) .chevron {
+  transform: rotate(-45deg);
 }
 
 .cards {
   display: grid;
-  gap: 0.65rem;
-  padding: 0 0.85rem 0.95rem;
+  gap: 1.15rem;
+  padding: 0.15rem 1rem 1.2rem;
 }
 
 .card {
-  padding: 0.85rem 0.95rem;
-  border-radius: 0.65rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border-radius: 0.7rem;
   background: color-mix(in srgb, var(--bg) 70%, #000 10%);
   border: 1px solid var(--faint);
 }
 
-.card p {
+.card-headline {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-head);
+  font-size: 1.14rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+
+.card-body {
   margin: 0;
 }
 
-.card-link {
-  display: inline-block;
-  margin-top: 0.7rem;
+.card-body p {
+  margin: 0 0 0.5rem;
+}
+
+.card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.card-body .sub {
+  margin: 0.15rem 0 0.55rem;
+  padding-left: 1.15rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+}
+
+.action {
+  margin-top: 0.85rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid var(--volt);
+  background: color-mix(in srgb, var(--volt) 11%, transparent);
+  border-radius: 0 0.45rem 0.45rem 0;
+  line-height: 1.65;
+}
+
+.action-label {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--volt);
+  margin-right: 0.4rem;
+}
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
   color: var(--cobalt);
   text-decoration: none;
 }
@@ -449,8 +566,6 @@ section.brief-section {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  margin: 0 0.1rem;
-  vertical-align: 0.05rem;
   text-decoration: none;
 }
 
@@ -458,15 +573,20 @@ section.brief-section {
   color: inherit;
 }
 
-.cve-id {
+.cve-id,
+.pill {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  padding: 0.08rem 0.4rem;
-  border-radius: 0.3rem;
-  background: rgba(45, 91, 255, 0.2);
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(45, 91, 255, 0.22);
   color: var(--fg);
+}
+
+.pill-product {
+  background: rgba(244, 244, 240, 0.1);
 }
 
 .sev {
@@ -475,7 +595,7 @@ section.brief-section {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 0.1rem 0.35rem;
+  padding: 0.18rem 0.45rem;
   border-radius: 999px;
   color: #141619;
 }
@@ -506,11 +626,16 @@ section.brief-section {
   .toolbar {
     position: static;
   }
+
+  .section-toggle-btn {
+    min-height: 3.35rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brief-teaser,
-  .btn {
+  .btn,
+  .chevron {
     transition: none;
   }
 

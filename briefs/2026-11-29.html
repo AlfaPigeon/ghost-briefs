@@ -26,78 +26,159 @@
         <a class="btn" href="https://alfapigeon.github.io/ghost-briefs/feed.xml">RSS feed</a>
       </div>
     </header>
+    <div class="section-toolbar">
+      <button type="button" class="btn btn-ghost" id="toggle-all" aria-pressed="true">Collapse all</button>
+    </div>
     <section class="brief-section sec-agents">
-      <details open>
-        <summary>Agent products<span class="count">2 items</span></summary>
+      <details class="section-toggle" open>
+        <summary class="section-toggle-btn" aria-expanded="true">
+          <span class="section-icon" aria-hidden="true">⚡</span>
+          <span class="section-name">Agent products</span>
+          <span class="count">2 items</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
         <div class="cards">
         <article class="card">
-          <p>Instinct runs a family agent inside iMessage/WhatsApp that pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.</p>
-          <a class="card-link" href="https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">Instinct runs a family agent inside iMessage/WhatsApp</h3>
+          <div class="card-body">
+            <p>That pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.</p>
+          </div>
+          <a class="card-link" href="https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/" rel="noopener noreferrer" target="_blank">techcrunch.com ↗</a>
         </article>
         <article class="card">
-          <p>MyClaw.ai reportedly hit 1.1M users in seven months selling ready-made role-specific agent teams on always-on cloud computers.</p>
-          <a class="card-link" href="https://myclaw.ai/" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">MyClaw.ai reportedly hit 1.1M users in seven months</h3>
+          <div class="card-body">
+            <p>Selling ready-made role-specific agent teams on always-on cloud computers.</p>
+          </div>
+          <a class="card-link" href="https://myclaw.ai/" rel="noopener noreferrer" target="_blank">myclaw.ai ↗</a>
         </article>
         </div>
       </details>
     </section>
     <section class="brief-section sec-aiml">
-      <details open>
-        <summary>AI/ML<span class="count">3 items</span></summary>
+      <details class="section-toggle" open>
+        <summary class="section-toggle-btn" aria-expanded="true">
+          <span class="section-icon" aria-hidden="true">🧠</span>
+          <span class="section-name">AI/ML</span>
+          <span class="count">3 items</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
         <div class="cards">
         <article class="card">
-          <p>Levent Alpöge used Claude to produce a Lean proof of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.</p>
-          <a class="card-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">Levent Alpöge used Claude to produce a Lean proof</h3>
+          <div class="card-body">
+            <p>Of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.</p>
+          </div>
+          <a class="card-link" href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="noopener noreferrer" target="_blank">leanprover-community.github.io ↗</a>
         </article>
         <article class="card">
-          <p>Stanford Hazy&#x27;s &quot;Plato&#x27;s Key&quot; moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates.</p>
-          <a class="card-link" href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">Stanford Hazy's "Plato's Key" moves facts</h3>
+          <div class="card-body">
+            <p>Between 12 frozen LLMs with one rotation plus a scale, no weight updates.</p>
+          </div>
+          <a class="card-link" href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" rel="noopener noreferrer" target="_blank">hazyresearch.stanford.edu ↗</a>
         </article>
         <article class="card">
-          <p>HN&#x27;s top AI thread: how you frame a task changes how Claude Code behaves.</p>
-          <a class="card-link" href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">HN's top AI thread</h3>
+          <div class="card-body">
+            <p>How you frame a task changes how Claude Code behaves.</p>
+          </div>
+          <a class="card-link" href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="noopener noreferrer" target="_blank">xinyadu.github.io ↗</a>
         </article>
         </div>
       </details>
     </section>
     <section class="brief-section sec-security">
-      <details open>
-        <summary>Security tech<span class="count">4 items</span></summary>
+      <details class="section-toggle" open>
+        <summary class="section-toggle-btn" aria-expanded="true">
+          <span class="section-icon" aria-hidden="true">🛡️</span>
+          <span class="section-name">Security tech</span>
+          <span class="count">4 items</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
         <div class="cards">
         <article class="card">
-          <p>Switzerland&#x27;s NCSC confirmed AI agents broke into systems at Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.</p>
-          <a class="card-link" href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">Switzerland's NCSC confirmed AI agents broke into systems</h3>
+          <div class="card-body">
+            <p>At Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.</p>
+          </div>
+          <a class="card-link" href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" rel="noopener noreferrer" target="_blank">thehackernews.com ↗</a>
         </article>
         <article class="card">
-          <p>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories, hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.</p>
-          <a class="card-link" href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories</h3>
+          <div class="card-body">
+            <p>Hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.</p>
+          </div>
+          <a class="card-link" href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" rel="noopener noreferrer" target="_blank">thehackernews.com ↗</a>
         </article>
         <article class="card">
-          <p>A public proof-of-concept for unauthenticated RCE in Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27; maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.</p>
-          <a class="card-link" href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">A public proof-of-concept for unauthenticated RCE</h3>
+          <div class="card-body">
+            <p>In Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27</p>
+            <ul class="sub">
+              <li>Maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.</li>
+            </ul>
+          </div>
+          <a class="card-link" href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" rel="noopener noreferrer" target="_blank">thehackernews.com ↗</a>
         </article>
         <article class="card">
-          <p>1Password disclosed a breach affecting its GitHub/CI environment and says customer vaults were not accessed.</p>
-          <a class="card-link" href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">1Password disclosed a breach</h3>
+          <div class="card-body">
+            <p>Affecting its GitHub/CI environment and says customer vaults were not accessed.</p>
+          </div>
+          <a class="card-link" href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener noreferrer" target="_blank">1password.com ↗</a>
         </article>
         </div>
       </details>
     </section>
     <section class="brief-section sec-security">
-      <details open>
-        <summary>CVEs to watch<span class="count">3 items</span></summary>
+      <details class="section-toggle" open>
+        <summary class="section-toggle-btn" aria-expanded="true">
+          <span class="section-icon" aria-hidden="true">⚠️</span>
+          <span class="section-name">CVEs to watch</span>
+          <span class="count">3 items</span>
+          <span class="chevron" aria-hidden="true"></span>
+        </summary>
         <div class="cards">
         <article class="card">
-          <p><a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-99362</span><span class="sev sev-critical">Critical</span></a> (NFS2ROOT) is a pre-auth heap overflow in the Linux kernel NFS server, rated CVSS 9.8 Critical; a reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root. Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.</p>
-          <a class="card-link" href="https://www.openwall.com/lists/oss-security/2026/11/28/2" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">NFS2ROOT pre-auth heap overflow</h3>
+          <div class="pills">
+            <a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-99362</span></a>
+            <span class="sev sev-critical">Critical · CVSS 9.8</span>
+            <span class="pill pill-product">Linux kernel NFS server</span>
+          </div>
+          <div class="card-body">
+            <p>A reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root</p>
+          </div>
+          <p class="action"><span class="action-label">Action:</span> Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.</p>
+          <a class="card-link" href="https://www.openwall.com/lists/oss-security/2026/11/28/2" rel="noopener noreferrer" target="_blank">openwall.com ↗</a>
         </article>
         <article class="card">
-          <p><a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-136716</span><span class="sev sev-critical">Critical</span></a> in Drupal Core is a highly critical installer access bypass, actively exploited and added to CISA&#x27;s KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state. Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.</p>
-          <a class="card-link" href="https://www.drupal.org/sa-core-2026-019" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">Drupal Core installer access bypass</h3>
+          <div class="pills">
+            <a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-136716</span></a>
+            <span class="sev sev-critical">Critical</span>
+            <span class="pill pill-product">Drupal Core</span>
+          </div>
+          <div class="card-body">
+            <p>Actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state</p>
+          </div>
+          <p class="action"><span class="action-label">Action:</span> Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.</p>
+          <a class="card-link" href="https://www.drupal.org/sa-core-2026-019" rel="noopener noreferrer" target="_blank">drupal.org ↗</a>
         </article>
         <article class="card">
-          <p><a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-120705</span><span class="sev sev-high">High</span></a> (CVSS 8.6, unauthenticated XML injection and file read) and <a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-129243</span><span class="sev sev-high">High</span></a> (CVSS 8.8, authorization bypass) in GeoServer are actively exploited and can be chained to unauthenticated remote code execution. Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.</p>
-          <a class="card-link" href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" rel="noopener noreferrer" target="_blank">Open link</a>
+          <h3 class="card-headline">GeoServer unauthenticated remote code execution</h3>
+          <div class="pills">
+            <a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-120705</span></a>
+            <a class="cve" href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="noopener noreferrer" target="_blank"><span class="cve-id">CVE-2026-129243</span></a>
+            <span class="sev sev-high">High · CVSS 8.6 / 8.8</span>
+            <span class="pill pill-product">GeoServer</span>
+          </div>
+          <div class="card-body">
+            <p>Actively exploited and can be chained to unauthenticated remote code execution</p>
+          </div>
+          <p class="action"><span class="action-label">Action:</span> Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.</p>
+          <a class="card-link" href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" rel="noopener noreferrer" target="_blank">thehackernews.com ↗</a>
         </article>
         </div>
       </details>
@@ -109,5 +190,6 @@
     </nav>
     <footer class="site-footer">Public brief. Private notes stay off this site.</footer>
   </div>
+  <script src="https://alfapigeon.github.io/ghost-briefs/assets/brief.js"></script>
 </body>
 </html>
