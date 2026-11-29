@@ -101,7 +101,7 @@
         const id = section.id || "other";
         tag.className = `tag tag-${id}`;
         const n = (section.items || []).length;
-        tag.textContent = `${SECTION_LABEL[id] || section.name} ${n}`;
+        tag.textContent = `${section.name || SECTION_LABEL[id] || id} ${n}`;
         chipWrap.append(tag);
       }
 

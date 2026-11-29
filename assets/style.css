@@ -1,22 +1,29 @@
 :root {
-  --bg: #141619;
-  --fg: #f4f4f0;
-  --muted: rgba(244, 244, 240, 0.68);
-  --faint: rgba(244, 244, 240, 0.1);
-  --card: #1b1d21;
-  --tangerine: #ff5a26;
-  --cobalt: #2d5bff;
-  --volt: #c8ff2e;
-  --agents: var(--tangerine);
-  --aiml: var(--cobalt);
-  --vr: var(--volt);
-  --security: #ff5a26;
-  --other: rgba(244, 244, 240, 0.45);
+  /* Palette: 3 hues + neutrals */
+  --crimson: #e0102f;       /* primary — Vibrant Crimson */
+  --raspberry: #ff2e88;     /* adjacent — hot raspberry */
+  --cyan: #00e5c7;          /* secondary — electric teal-cyan, sparingly */
+  --bg: #0d0809;            /* ink, slight red tint */
+  --fg: #f4ede8;            /* bone */
+  --on-crimson: #fff8f4;    /* warm white, AA on primary fills */
+  --muted: #c4a4a8;         /* gray-red meta */
+  --faint: rgba(244, 237, 232, 0.12);
+  --card: #160c0e;
+  --ink: #0d0809;
+
+  /* Sections reuse the same hues via treatment, not new colors */
+  --agents: var(--crimson);
+  --aiml: var(--raspberry);
+  --vr: var(--cyan);
+  --security: var(--crimson);
+  --other: var(--muted);
+
   --font-head: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --max: 68ch;
-  --radius: 0.85rem;
+  --radius: 0.28rem;
+  --tilt: 0deg;
 }
 
 *,
@@ -34,12 +41,44 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    linear-gradient(90deg, var(--tangerine) 0 0.35rem, transparent 0.35rem),
+    repeating-linear-gradient(
+      -32deg,
+      var(--crimson) 0 5px,
+      var(--ink) 5px 10px
+    ) left top / 0.55rem 100% no-repeat,
     var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
   font-size: 1.06rem;
   line-height: 1.75;
+}
+
+/* Grain */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Scanlines */
+body::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 81;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 3px,
+    rgba(13, 8, 9, 0.18) 3px 4px
+  );
+  opacity: 0.35;
 }
 
 a {
@@ -48,11 +87,11 @@ a {
 }
 
 a:hover {
-  color: var(--tangerine);
+  color: var(--crimson);
 }
 
 :focus-visible {
-  outline: 2px solid var(--volt);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
@@ -69,10 +108,10 @@ a:hover {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  background: var(--volt);
-  color: var(--bg);
+  background: var(--cyan);
+  color: var(--ink);
   padding: 0.4rem 0.7rem;
-  z-index: 20;
+  z-index: 90;
 }
 
 .skip:focus {
@@ -94,6 +133,21 @@ a:hover {
   margin-bottom: 2rem;
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--faint);
+  position: relative;
+}
+
+/* Diagonal tape on the header rule */
+.site-header::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  bottom: -7px;
+  width: 3.6rem;
+  height: 0.62rem;
+  background: var(--raspberry);
+  transform: rotate(-11deg);
+  box-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
 }
 
 .eyebrow {
@@ -103,7 +157,7 @@ a:hover {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--tangerine);
+  color: var(--crimson);
 }
 
 .site-header h1 {
@@ -112,7 +166,11 @@ a:hover {
   font-size: clamp(2rem, 6vw, 3.15rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 0.95;
+  line-height: 1.05;
+  color: var(--fg);
+  text-shadow:
+    3px 0 var(--crimson),
+    -2px 0 var(--raspberry);
 }
 
 .site-header h1 a {
@@ -142,38 +200,45 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  border: 1px solid var(--crimson);
+  border-radius: var(--radius);
   padding: 0.55rem 0.95rem;
-  background: var(--tangerine);
-  color: #141619;
+  background: var(--crimson);
+  color: var(--on-crimson);
   font-family: var(--font-body);
   font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink), 3px 3px 0 1px var(--crimson);
+  transform: rotate(-0.8deg);
 }
 
 .btn:hover {
-  color: #141619;
-  filter: brightness(1.08);
+  color: var(--on-crimson);
+  background: color-mix(in srgb, var(--crimson) 88%, var(--fg));
 }
 
 .btn-ghost {
   background: transparent;
   border-color: var(--faint);
   color: var(--fg);
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(0.7deg);
 }
 
 .btn-ghost:hover {
   color: var(--fg);
-  border-color: rgba(244, 244, 240, 0.28);
+  border-color: var(--raspberry);
   filter: none;
-  background: rgba(244, 244, 240, 0.05);
+  background: color-mix(in srgb, var(--raspberry) 12%, transparent);
 }
 
 .btn.is-copied {
-  background: var(--volt);
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink), 3px 3px 0 1px var(--cyan);
 }
 
 .toolbar {
@@ -197,6 +262,7 @@ a:hover {
   padding: 0.75rem 1rem;
   font-family: var(--font-body);
   font-size: 1rem;
+  box-shadow: 3px 3px 0 var(--crimson);
 }
 
 .search::placeholder {
@@ -206,15 +272,16 @@ a:hover {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.55rem 0.65rem;
+  padding-top: 0.2rem;
 }
 
 .chip {
   --chip: var(--fg);
   display: inline-flex;
   align-items: center;
-  border: 1.5px solid color-mix(in srgb, var(--chip) 55%, var(--faint));
-  border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--chip) 70%, var(--faint));
+  border-radius: var(--radius);
   background: transparent;
   color: var(--fg);
   padding: 0.4rem 0.85rem;
@@ -222,7 +289,15 @@ a:hover {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 2px 2px 0 var(--ink);
 }
+
+.chip:nth-child(1) { --tilt: -1.8deg; }
+.chip:nth-child(2) { --tilt: 1.4deg; }
+.chip:nth-child(3) { --tilt: -0.9deg; }
+.chip:nth-child(4) { --tilt: 1.7deg; }
+.chip:nth-child(5) { --tilt: -1.2deg; }
 
 .chip::before {
   content: "";
@@ -230,7 +305,7 @@ a:hover {
   width: 0.45rem;
   height: 0.45rem;
   margin-right: 0.4rem;
-  border-radius: 50%;
+  border-radius: 1px;
   background: var(--chip);
   vertical-align: 0.05rem;
 }
@@ -244,19 +319,21 @@ a:hover {
 .chip[aria-pressed="true"] {
   background: var(--chip);
   border-color: var(--chip);
-  color: #141619;
+  color: var(--ink);
 }
 
-.chip[data-filter="aiml"][aria-pressed="true"] {
-  color: #f4f4f0;
+.chip[data-filter="agents"][aria-pressed="true"],
+.chip[data-filter="security"][aria-pressed="true"] {
+  color: var(--on-crimson);
 }
 
-.chip[data-filter="aiml"][aria-pressed="true"]::before {
-  background: #f4f4f0;
+.chip[data-filter="agents"][aria-pressed="true"]::before,
+.chip[data-filter="security"][aria-pressed="true"]::before {
+  background: var(--on-crimson);
 }
 
 .chip[aria-pressed="true"]::before {
-  background: #141619;
+  background: var(--ink);
 }
 
 .chip:hover {
@@ -272,7 +349,7 @@ a:hover {
 
 .archive {
   display: grid;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .brief-teaser {
@@ -283,13 +360,22 @@ a:hover {
   background: var(--card);
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  box-shadow: 4px 4px 0 var(--crimson);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brief-teaser:nth-child(even) {
+  box-shadow: 4px 4px 0 var(--raspberry);
+  transform: rotate(0.25deg);
+}
+
+.brief-teaser:nth-child(odd) {
+  transform: rotate(-0.2deg);
 }
 
 .brief-teaser:hover {
   color: inherit;
-  border-color: rgba(244, 244, 240, 0.22);
-  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--crimson) 50%, var(--faint));
 }
 
 .teaser-date {
@@ -319,19 +405,23 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   padding: 0.12rem 0.5rem;
-  background: color-mix(in srgb, var(--chip) 16%, transparent);
+  background: color-mix(in srgb, var(--chip) 18%, transparent);
   color: var(--fg);
   font-size: 0.75rem;
   font-weight: 600;
+  transform: rotate(-1deg);
+}
+
+.tag:nth-child(even) {
+  transform: rotate(1.2deg);
 }
 
 .tag::before {
   content: "";
   width: 0.35rem;
   height: 0.35rem;
-  border-radius: 50%;
   background: var(--chip);
 }
 
@@ -365,7 +455,7 @@ a:hover {
 }
 
 .page-kicker a:hover {
-  color: var(--tangerine);
+  color: var(--crimson);
 }
 
 .brief-hero {
@@ -404,23 +494,59 @@ a:hover {
 }
 
 .day-nav a:hover {
-  color: var(--tangerine);
+  color: var(--crimson);
 }
 
 .day-nav .gone {
-  color: rgba(244, 244, 240, 0.28);
+  color: color-mix(in srgb, var(--muted) 50%, var(--bg));
 }
 
 section.brief-section {
-  margin: 0 0 1rem;
+  margin: 0 0 1.15rem;
+}
+
+.brief-section:nth-of-type(odd) .section-toggle {
+  transform: rotate(-0.45deg);
+}
+
+.brief-section:nth-of-type(even) .section-toggle {
+  transform: rotate(0.4deg);
 }
 
 .section-toggle {
+  position: relative;
   border: 1px solid var(--faint);
   border-left: 3px solid var(--section, var(--faint));
   border-radius: var(--radius);
   background: var(--card);
-  overflow: hidden;
+  overflow: visible;
+  box-shadow: 4px 4px 0 var(--section, var(--crimson));
+}
+
+/* Skewed tape tag on each section */
+.section-toggle::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 2.4rem;
+  width: 2.8rem;
+  height: 0.55rem;
+  background: var(--section, var(--raspberry));
+  transform: rotate(-9deg) skewX(-12deg);
+  box-shadow: 1px 1px 0 var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.brief-section:nth-of-type(even) .section-toggle::before {
+  right: auto;
+  left: 2.6rem;
+  background: var(--raspberry);
+  transform: rotate(8deg) skewX(10deg);
+}
+
+.brief-section.sec-vr .section-toggle::before {
+  background: var(--cyan);
 }
 
 .sec-agents { --section: var(--agents); }
@@ -450,12 +576,14 @@ section.brief-section {
 }
 
 .section-toggle-btn:hover {
-  background: color-mix(in srgb, var(--section) 10%, transparent);
+  background: color-mix(in srgb, var(--section) 12%, transparent);
 }
 
 .section-icon {
   font-size: 1.05rem;
   line-height: 1;
+  transform: rotate(-8deg);
+  display: inline-block;
 }
 
 .section-toggle-btn .count {
@@ -464,6 +592,8 @@ section.brief-section {
   font-weight: 500;
   color: var(--muted);
   margin-left: 0.15rem;
+  transform: rotate(2deg);
+  display: inline-block;
 }
 
 .chevron {
@@ -489,9 +619,14 @@ section.brief-section {
 
 .card {
   padding: 1.1rem 1.15rem 1.2rem;
-  border-radius: 0.7rem;
-  background: color-mix(in srgb, var(--bg) 70%, #000 10%);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg) 55%, #1a0a0c 45%);
   border: 1px solid var(--faint);
+  box-shadow: 3px 3px 0 var(--ink), 6px 6px 0 color-mix(in srgb, var(--crimson) 55%, transparent);
+}
+
+.card:nth-child(even) {
+  box-shadow: 3px 3px 0 var(--ink), 6px 6px 0 color-mix(in srgb, var(--raspberry) 55%, transparent);
 }
 
 .card-headline {
@@ -530,9 +665,9 @@ section.brief-section {
 .action {
   margin-top: 0.85rem;
   padding: 0.7rem 0.85rem;
-  border-left: 3px solid var(--volt);
-  background: color-mix(in srgb, var(--volt) 11%, transparent);
-  border-radius: 0 0.45rem 0.45rem 0;
+  border-left: 3px solid var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 9%, transparent);
+  border-radius: 0 var(--radius) var(--radius) 0;
   line-height: 1.65;
 }
 
@@ -542,7 +677,7 @@ section.brief-section {
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--volt);
+  color: var(--cyan);
   margin-right: 0.4rem;
 }
 
@@ -554,12 +689,12 @@ section.brief-section {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  color: var(--cobalt);
+  color: var(--cyan);
   text-decoration: none;
 }
 
 .card-link:hover {
-  color: var(--tangerine);
+  color: var(--crimson);
 }
 
 .cve {
@@ -580,13 +715,13 @@ section.brief-section {
   font-weight: 600;
   letter-spacing: 0.01em;
   padding: 0.18rem 0.5rem;
-  border-radius: 999px;
-  background: rgba(45, 91, 255, 0.22);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--crimson) 22%, transparent);
   color: var(--fg);
 }
 
 .pill-product {
-  background: rgba(244, 244, 240, 0.1);
+  background: color-mix(in srgb, var(--fg) 10%, transparent);
 }
 
 .sev {
@@ -596,14 +731,30 @@ section.brief-section {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0.18rem 0.45rem;
-  border-radius: 999px;
-  color: #141619;
+  border-radius: var(--radius);
+  color: var(--fg);
 }
 
-.sev-critical { background: var(--tangerine); }
-.sev-high { background: color-mix(in srgb, var(--tangerine) 75%, var(--fg)); }
-.sev-medium { background: var(--cobalt); color: var(--fg); }
-.sev-low { background: var(--volt); }
+.sev-critical {
+  background: var(--crimson);
+  color: var(--on-crimson);
+}
+
+.sev-high {
+  background: var(--raspberry);
+  color: var(--ink);
+}
+
+.sev-medium {
+  background: transparent;
+  border: 1.5px solid var(--crimson);
+  color: var(--fg);
+}
+
+.sev-low {
+  background: var(--muted);
+  color: var(--ink);
+}
 
 .site-footer {
   margin-top: 3rem;
@@ -611,10 +762,57 @@ section.brief-section {
   font-size: 0.85rem;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .site-header h1,
+  .brief-hero h1 {
+    animation: glitch-shadow 5.5s steps(2, jump-end) infinite;
+  }
+
+  .chip:hover,
+  .btn:hover,
+  .brief-teaser:hover,
+  .card:hover {
+    animation: jitter 0.16s linear infinite;
+  }
+
+  .brief-teaser:hover {
+    box-shadow: 5px 5px 0 var(--crimson);
+  }
+}
+
+@keyframes glitch-shadow {
+  0%,
+  88%,
+  100% {
+    text-shadow: 3px 0 var(--crimson), -2px 0 var(--raspberry);
+  }
+  90% {
+    text-shadow: -3px 0 var(--crimson), 2px 0 var(--raspberry);
+  }
+  92% {
+    text-shadow: 2px 1px var(--crimson), -3px -1px var(--raspberry);
+  }
+  94% {
+    text-shadow: 3px 0 var(--crimson), -2px 0 var(--raspberry);
+  }
+}
+
+@keyframes jitter {
+  0%,
+  100% { transform: translate(0, 0) rotate(var(--tilt, 0deg)); }
+  25% { transform: translate(1px, -1px) rotate(var(--tilt, 0deg)); }
+  50% { transform: translate(-1px, 0) rotate(var(--tilt, 0deg)); }
+  75% { transform: translate(0, 1px) rotate(var(--tilt, 0deg)); }
+}
+
 @media (max-width: 640px) {
   body {
     background:
-      linear-gradient(90deg, var(--tangerine) 0 0.22rem, transparent 0.22rem),
+      repeating-linear-gradient(
+        -32deg,
+        var(--crimson) 0 4px,
+        var(--ink) 4px 8px
+      ) left top / 0.38rem 100% no-repeat,
       var(--bg);
   }
 
@@ -630,16 +828,30 @@ section.brief-section {
   .section-toggle-btn {
     min-height: 3.35rem;
   }
+
+  .site-header h1,
+  .brief-hero h1 {
+    text-shadow: 2px 0 var(--crimson), -1px 0 var(--raspberry);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .brief-teaser,
   .btn,
-  .chevron {
+  .chevron,
+  .chip,
+  .card,
+  .site-header h1,
+  .brief-hero h1 {
     transition: none;
+    animation: none !important;
   }
 
-  .brief-teaser:hover {
+  .brief-teaser:hover,
+  .chip:hover,
+  .btn:hover,
+  .card:hover {
     transform: none;
+    animation: none !important;
   }
 }
