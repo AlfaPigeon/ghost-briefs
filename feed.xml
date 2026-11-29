@@ -5,11 +5,11 @@
     <link>https://alfapigeon.github.io/ghost-briefs/</link>
     <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 17:59:37 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 18:12:13 +0300</lastBuildDate>
     <atom:link href="https://alfapigeon.github.io/ghost-briefs/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Ghost Brief — 2026-11-29</title>
-      <link>https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29.md</link>
+      <link>https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29.html</link>
       <guid isPermaLink="false">https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29</guid>
       <pubDate>Sun, 29 Nov 2026 17:59:37 +0300</pubDate>
       <description><![CDATA[<h2>Agent products</h2>
@@ -20,8 +20,8 @@
 <h2>AI/ML</h2>
 <ul>
 <li>Levent Alpöge used Claude to produce a Lean proof of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
-<li>Stanford Hazy&#x27;s &quot;Plato&#x27;s Key&quot; moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates. <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</a></li>
-<li>HN&#x27;s top AI thread: how you frame a task changes how Claude Code behaves. <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">https://xinyadu.github.io/blog/claude-code-sabotage.html</a></li>
+<li>Stanford Hazy's "Plato's Key" moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates. <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</a></li>
+<li>HN's top AI thread: how you frame a task changes how Claude Code behaves. <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">https://xinyadu.github.io/blog/claude-code-sabotage.html</a></li>
 </ul>]]></description>
     </item>
   </channel>

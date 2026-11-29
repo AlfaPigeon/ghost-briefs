@@ -1,0 +1,44 @@
+{
+  "updated": "2026-11-29T18:12:13+03:00",
+  "briefs": [
+    {
+      "date": "2026-11-29",
+      "title": "Ghost Brief — 2026-11-29",
+      "url": "briefs/2026-11-29.html",
+      "sections": [
+        {
+          "name": "Agent products",
+          "id": "agents",
+          "items": [
+            {
+              "text": "Instinct runs a family agent inside iMessage/WhatsApp that pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.",
+              "url": "https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/"
+            },
+            {
+              "text": "MyClaw.ai reportedly hit 1.1M users in seven months selling ready-made role-specific agent teams on always-on cloud computers.",
+              "url": "https://myclaw.ai/"
+            }
+          ]
+        },
+        {
+          "name": "AI/ML",
+          "id": "aiml",
+          "items": [
+            {
+              "text": "Levent Alpöge used Claude to produce a Lean proof of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.",
+              "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+            },
+            {
+              "text": "Stanford Hazy's \"Plato's Key\" moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates.",
+              "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key"
+            },
+            {
+              "text": "HN's top AI thread: how you frame a task changes how Claude Code behaves.",
+              "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

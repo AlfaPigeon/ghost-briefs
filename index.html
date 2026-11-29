@@ -4,16 +4,48 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ghost Daily Brief</title>
+  <meta name="description" content="Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.">
   <link rel="alternate" type="application/rss+xml" title="Ghost Daily Brief" href="feed.xml">
-  <style>
-    :root { color-scheme: dark light; }
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1.25rem; line-height: 1.5; }
-    a { color: inherit; }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <h1>Ghost Daily Brief</h1>
-  <p>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</p>
-  <p><a href="feed.xml">RSS feed</a></p>
+  <a class="skip" href="#archive">Skip to briefs</a>
+  <div class="wrap">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Morning brief</p>
+        <h1>Ghost Daily Brief</h1>
+        <p class="lede">AI agents, AI/ML, VR, and cybersecurity — collected each morning, with no personal notes.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="rss-copy">Subscribe · RSS</button>
+        <a class="btn btn-ghost" href="feed.xml">Open feed</a>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <label class="visually-hidden" for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Search briefs</label>
+      <input class="search" type="search" id="search" placeholder="Search briefs…" autocomplete="off">
+      <div class="chips" role="group" aria-label="Filter by section">
+        <button type="button" class="chip" data-filter="agents" aria-pressed="false">Agents</button>
+        <button type="button" class="chip" data-filter="aiml" aria-pressed="false">AI/ML</button>
+        <button type="button" class="chip" data-filter="vr" aria-pressed="false">VR</button>
+        <button type="button" class="chip" data-filter="security" aria-pressed="false">Security</button>
+      </div>
+    </div>
+
+    <p class="results-meta" id="results-meta"></p>
+    <p class="error" id="error" hidden></p>
+    <main id="archive" class="archive"></main>
+    <p class="empty" id="empty" hidden>No briefs match that search or filter.</p>
+
+    <footer class="site-footer">
+      Public archive and RSS feed. Private notes stay off this site.
+    </footer>
+  </div>
+  <script src="assets/app.js"></script>
 </body>
 </html>
