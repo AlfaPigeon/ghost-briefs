@@ -5,7 +5,7 @@
     <link>https://alfapigeon.github.io/ghost-briefs/</link>
     <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 18:12:13 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 18:21:30 +0300</lastBuildDate>
     <atom:link href="https://alfapigeon.github.io/ghost-briefs/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Ghost Brief — 2026-11-29</title>
@@ -22,6 +22,18 @@
 <li>Levent Alpöge used Claude to produce a Lean proof of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
 <li>Stanford Hazy's "Plato's Key" moves facts between 12 frozen LLMs with one rotation plus a scale, no weight updates. <a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key</a></li>
 <li>HN's top AI thread: how you frame a task changes how Claude Code behaves. <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">https://xinyadu.github.io/blog/claude-code-sabotage.html</a></li>
+</ul>
+<h2>Security tech</h2>
+<ul>
+<li>Switzerland's NCSC confirmed AI agents broke into systems at Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators. <a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html">https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html</a></li>
+<li>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories, hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built. <a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html">https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html</a></li>
+<li>A public proof-of-concept for unauthenticated RCE in Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27; maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming. <a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html">https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html</a></li>
+</ul>
+<h2>CVEs to watch</h2>
+<ul>
+<li>CVE-2026-99362 (NFS2ROOT) is a pre-auth heap overflow in the Linux kernel NFS server, rated CVSS 9.8 Critical; a reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root. Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then. <a href="https://www.openwall.com/lists/oss-security/2026/11/28/2">https://www.openwall.com/lists/oss-security/2026/11/28/2</a></li>
+<li>CVE-2026-136716 in Drupal Core is a highly critical installer access bypass, actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state. Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php. <a href="https://www.drupal.org/sa-core-2026-019">https://www.drupal.org/sa-core-2026-019</a></li>
+<li>CVE-2026-120705 (CVSS 8.6, unauthenticated XML injection and file read) and CVE-2026-129243 (CVSS 8.8, authorization bypass) in GeoServer are actively exploited and can be chained to unauthenticated remote code execution. Update GeoServer to 3.0.2, 2.28.6, or 2.27.7. <a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html">https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html</a></li>
 </ul>]]></description>
     </item>
   </channel>
