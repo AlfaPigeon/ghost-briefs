@@ -921,3 +921,80 @@ body.is-ready .loader {
     animation: none !important;
   }
 }
+
+/* Key gate */
+#gate {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.gate-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.8rem;
+  padding: 0.55rem 1rem;
+  background: color-mix(in srgb, var(--ink) 88%, var(--crimson));
+  border-bottom: 2px solid var(--crimson);
+  box-shadow: 4px 4px 0 var(--raspberry);
+}
+
+.gate-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+}
+
+.gate-input {
+  flex: 1 1 16rem;
+  min-width: 12rem;
+  max-width: 28rem;
+  padding: 0.45rem 0.7rem;
+  border: 2px solid var(--crimson);
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.gate-input:focus {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.gate-change,
+.gate-forget {
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  border: 0;
+  background: transparent;
+  color: var(--raspberry);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.gate-change:hover,
+.gate-forget:hover {
+  color: var(--fg);
+}
+
+.dead-link {
+  color: var(--muted);
+  cursor: default;
+  text-decoration: none;
+}
+
+.sev-unknown {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--muted);
+}

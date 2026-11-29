@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import html
 import json
 import os
@@ -66,7 +67,10 @@ ROOT = Path(__file__).resolve().parent
 REPO_BRIEFS_DIR = ROOT / "briefs"
 PRIVATE_DIR = Path(os.environ.get("GHOST_BRIEFS_PRIVATE", "/workspace/ghost-briefs-private"))
 PRIVATE_BRIEFS_DIR = PRIVATE_DIR / "briefs"
-KEY_PATH = Path(os.environ.get("GHOST_BRIEFS_SITE_KEY", str(PRIVATE_DIR / "site.key")))
+PASSPHRASE_PATH = Path(os.environ.get("GHOST_BRIEFS_PASSPHRASE", str(PRIVATE_DIR / "passphrase")))
+KDF_ITERS = 250_000
+KDF_DKLEN = 32
+KDF_SALT_LEN = 16
 
 
 def section_id(name: str) -> str:
@@ -599,57 +603,127 @@ def short_date(date_str: str) -> str:
 
 
 
-def load_key() -> bytes:
-    if not KEY_PATH.is_file():
+
+
+def load_passphrase() -> bytes:
+    if not PASSPHRASE_PATH.is_file():
         print(
-            f"error: site key missing ({KEY_PATH}); refusing to generate",
+            f"error: passphrase file missing ({PASSPHRASE_PATH}); refusing to generate",
             file=sys.stderr,
         )
         sys.exit(1)
-    key = KEY_PATH.read_bytes()
-    stripped = key.strip()
-    if len(stripped) == 64 and re.fullmatch(rb"[0-9a-fA-F]{64}", stripped):
-        key = bytes.fromhex(stripped.decode("ascii"))
-    if len(key) != 32:
-        print(
-            f"error: site key must be 32 raw bytes (got {len(key)})",
-            file=sys.stderr,
-        )
+    material = PASSPHRASE_PATH.read_bytes().rstrip(b"\r\n")
+    if not material:
+        print("error: passphrase file is empty; refusing to generate", file=sys.stderr)
         sys.exit(1)
-    return key
+    return material
 
 
-def encrypt_payload(obj: object, key: bytes) -> dict:
-    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-
-    iv = os.urandom(12)
-    plain = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    ct = AESGCM(key).encrypt(iv, plain, None)
-    return {
+def load_or_create_kdf() -> dict:
+    path = ROOT / "assets" / "kdf.json"
+    if path.is_file():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            print(f"error: cannot parse {path}: {exc}", file=sys.stderr)
+            sys.exit(1)
+        if not data.get("salt") or not data.get("iter"):
+            print(f"error: {path} is missing salt or iter", file=sys.stderr)
+            sys.exit(1)
+        return data
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {
         "v": 1,
-        "alg": "A256GCM",
-        "iv": base64.b64encode(iv).decode("ascii"),
-        "ct": base64.b64encode(ct).decode("ascii"),
+        "kdf": "PBKDF2-SHA256",
+        "iter": KDF_ITERS,
+        "dklen": KDF_DKLEN,
+        "cipher": "AES-256-CTR",
+        "salt": base64.b64encode(os.urandom(KDF_SALT_LEN)).decode("ascii"),
+    }
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return data
+
+
+def derive_key(material: bytes, kdf: dict) -> bytes:
+    salt = base64.b64decode(kdf["salt"])
+    iters = int(kdf["iter"])
+    dklen = int(kdf.get("dklen") or KDF_DKLEN)
+    return hashlib.pbkdf2_hmac("sha256", material, salt, iters, dklen=dklen)
+
+
+def encrypt_text(text: str | None, key: bytes) -> str | None:
+    if text is None:
+        return None
+    from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+
+    iv = os.urandom(16)
+    enc = Cipher(algorithms.AES(key), modes.CTR(iv)).encryptor()
+    ct = enc.update(text.encode("utf-8")) + enc.finalize()
+    return base64.b64encode(iv + ct).decode("ascii")
+
+
+def encrypt_item(item: dict, key: bytes) -> dict:
+    out: dict = {"is_cve": bool(item.get("is_cve"))}
+    for field in ("headline", "text", "action", "product", "severity", "url", "source"):
+        if field in item and item[field] is not None:
+            out[field] = encrypt_text(str(item[field]), key)
+    if item.get("parts"):
+        out["parts"] = [encrypt_text(str(part), key) for part in item["parts"]]
+    if item.get("cves"):
+        cves = []
+        for cve in item["cves"]:
+            row = {}
+            if cve.get("id"):
+                row["id"] = encrypt_text(str(cve["id"]), key)
+            if cve.get("cvss") is not None:
+                row["cvss"] = encrypt_text(str(cve["cvss"]), key)
+            cves.append(row)
+        out["cves"] = cves
+    return out
+
+
+def encrypt_brief(brief: dict, key: bytes) -> dict:
+    sections = []
+    for section in brief.get("sections") or []:
+        sections.append(
+            {
+                "id": section.get("id") or "other",
+                "name": encrypt_text(section.get("name") or "", key),
+                "items": [encrypt_item(item, key) for item in (section.get("items") or [])],
+            }
+        )
+    return {
+        "date": brief["date"],
+        "title": encrypt_text(brief.get("title") or "", key),
+        "sections": sections,
     }
 
 
-def write_key_js(path: Path, key: bytes) -> None:
-    mask = os.urandom(32)
-    masked = bytes(a ^ b for a, b in zip(key, mask))
-    a = ",".join(str(b) for b in masked)
-    b = ",".join(str(b) for b in mask)
-    path.write_text(
-        "(() => {\n"
-        f"  const _a = [{a}];\n"
-        f"  const _b = [{b}];\n"
-        "  window.__loadKey = async () => {\n"
-        "    const raw = new Uint8Array(32);\n"
-        "    for (let i = 0; i < 32; i += 1) raw[i] = _a[i] ^ _b[i];\n"
-        '    return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);\n'
-        "  };\n"
-        "})();\n",
-        encoding="utf-8",
-    )
+def encrypt_payload(kind: str, data: dict, key: bytes) -> dict:
+    if kind == "archive":
+        return {
+            "page": "archive",
+            "title": encrypt_text(data.get("title") or "Ghost Daily Brief", key),
+            "updated": data.get("updated"),
+            "briefs": [encrypt_brief(b, key) for b in data.get("briefs") or []],
+        }
+    prev = data.get("prev")
+    nxt = data.get("next")
+    return {
+        "page": "brief",
+        "title": encrypt_text(data.get("title") or "", key),
+        "brief": encrypt_brief(data["brief"], key),
+        "prev": (
+            {"date": prev["date"], "title": encrypt_text(prev.get("title") or "", key)}
+            if prev
+            else None
+        ),
+        "next": (
+            {"date": nxt["date"], "title": encrypt_text(nxt.get("title") or "", key)}
+            if nxt
+            else None
+        ),
+    }
 
 
 def font_links() -> str:
@@ -660,10 +734,10 @@ def font_links() -> str:
     )
 
 
-def shell_html(envelope: dict) -> str:
-    payload = json.dumps(envelope, ensure_ascii=False, separators=(",", ":"))
+def shell_html(payload: dict, kdf: dict) -> str:
+    body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    kdf_json = json.dumps(kdf, ensure_ascii=False, separators=(",", ":"))
     css = f"{SITE}/assets/style.css"
-    key_js = f"{SITE}/assets/k.js"
     boot_js = f"{SITE}/assets/boot.js"
     return (
         "<!DOCTYPE html>\n"
@@ -681,14 +755,16 @@ def shell_html(envelope: dict) -> str:
         f'  <link rel="stylesheet" href="{html.escape(css, quote=True)}">\n'
         "</head>\n"
         "<body>\n"
+        '  <div id="gate"></div>\n'
         '  <div id="loader" class="loader" role="status" aria-live="polite">\n'
         '    <p class="loader-mark">•••</p>\n'
         '    <p class="loader-text">decrypting…</p>\n'
         "  </div>\n"
         '  <div id="app" hidden></div>\n'
+        '  <script type="application/json" id="kdf">'
+        f"{html.escape(kdf_json, quote=False)}</script>\n"
         '  <script type="application/json" id="payload">'
-        f"{html.escape(payload, quote=False)}</script>\n"
-        f'  <script src="{html.escape(key_js, quote=True)}"></script>\n'
+        f"{html.escape(body, quote=False)}</script>\n"
         f'  <script src="{html.escape(boot_js, quote=True)}"></script>\n'
         '  <noscript><p class="loader-text">This page needs JavaScript.</p></noscript>\n'
         "</body>\n"
@@ -706,9 +782,29 @@ def strip_plaintext_sources() -> None:
     leftover = REPO_BRIEFS_DIR / "index.json"
     if leftover.exists():
         leftover.unlink()
+    stale_key = ROOT / "assets" / "k.js"
+    if stale_key.exists():
+        stale_key.unlink()
 
 
-def write_feed(feed_file: Path, briefs: list[dict], now: datetime) -> None:
+def feed_blocks(brief: dict, key: bytes) -> str:
+    blocks = [encrypt_text(brief.get("title") or "", key)]
+    for section in brief.get("sections") or []:
+        if section.get("name"):
+            blocks.append(encrypt_text(section["name"], key))
+        for item in section.get("items") or []:
+            for field in ("headline", "text", "action", "product", "severity", "url", "source"):
+                if item.get(field):
+                    blocks.append(encrypt_text(str(item[field]), key))
+            for part in item.get("parts") or []:
+                blocks.append(encrypt_text(str(part), key))
+            for cve in item.get("cves") or []:
+                if cve.get("id"):
+                    blocks.append(encrypt_text(str(cve["id"]), key))
+    return "<br>\n".join(html.escape(b) for b in blocks if b)
+
+
+def write_feed(feed_file: Path, briefs: list[dict], now: datetime, key: bytes) -> None:
     existing = parse_existing_feed(feed_file)
     existing_by_date = {}
     for item in existing:
@@ -720,9 +816,9 @@ def write_feed(feed_file: Path, briefs: list[dict], now: datetime) -> None:
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "  <channel>",
-        "    <title>Ghost Daily Brief</title>",
+        "    <title>•••</title>",
         f"    <link>{xml_escape(SITE)}/</link>",
-        "    <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>",
+        "    <description>•••</description>",
         "    <language>en</language>",
         f"    <lastBuildDate>{xml_escape(format_datetime(now))}</lastBuildDate>",
         f'    <atom:link href="{xml_escape(FEED_URL)}" rel="self" type="application/rss+xml"/>',
@@ -732,10 +828,11 @@ def write_feed(feed_file: Path, briefs: list[dict], now: datetime) -> None:
         page = f"{SITE}/briefs/{date}.html"
         guid = f"{SITE}/briefs/{date}"
         pub = pubdate_for(date, existing_by_date.get(date), now)
-        desc = preview_html(brief)
+        title = encrypt_text(brief.get("title") or "", key)
+        desc = feed_blocks(brief, key)
         lines += [
             "    <item>",
-            f"      <title>{xml_escape(brief['title'])}</title>",
+            f"      <title>{xml_escape(title)}</title>",
             f"      <link>{xml_escape(page)}</link>",
             f'      <guid isPermaLink="false">{xml_escape(guid)}</guid>',
             f"      <pubDate>{xml_escape(pub)}</pubDate>",
@@ -747,7 +844,6 @@ def write_feed(feed_file: Path, briefs: list[dict], now: datetime) -> None:
 
 
 def neighbors(briefs: list[dict], date: str) -> tuple[dict | None, dict | None]:
-    # briefs are newest-first. prev = older, next = newer
     dates = [b["date"] for b in briefs]
     try:
         i = dates.index(date)
@@ -755,10 +851,12 @@ def neighbors(briefs: list[dict], date: str) -> tuple[dict | None, dict | None]:
         return None, None
     newer = briefs[i - 1] if i > 0 else None
     older = briefs[i + 1] if i + 1 < len(briefs) else None
+
     def slim(b: dict | None) -> dict | None:
         if not b:
             return None
         return {"date": b["date"], "title": b["title"]}
+
     return slim(older), slim(newer)
 
 
@@ -792,7 +890,9 @@ def load_briefs() -> dict[str, dict]:
 
 
 def main() -> None:
-    key = load_key()
+    material = load_passphrase()
+    kdf = load_or_create_kdf()
+    key = derive_key(material, kdf)
     now = datetime.now(ISTANBUL)
     by_date = load_briefs()
     if not by_date:
@@ -806,44 +906,39 @@ def main() -> None:
     assets = ROOT / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     REPO_BRIEFS_DIR.mkdir(parents=True, exist_ok=True)
-    write_key_js(assets / "k.js", key)
     write_robots(ROOT / "robots.txt")
 
-    catalog = {
-        "page": "archive",
+    catalog_plain = {
         "title": "Ghost Daily Brief",
         "updated": now.isoformat(timespec="seconds"),
         "briefs": briefs,
     }
-    catalog_env = encrypt_payload(catalog, key)
+    catalog = encrypt_payload("archive", catalog_plain, key)
     (REPO_BRIEFS_DIR / "index.enc").write_text(
-        json.dumps(catalog_env, ensure_ascii=False, separators=(",", ":")) + "\n",
+        json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n",
         encoding="utf-8",
     )
-    (ROOT / "index.html").write_text(shell_html(catalog_env), encoding="utf-8")
+    (ROOT / "index.html").write_text(shell_html(catalog, kdf), encoding="utf-8")
 
-    # Drop stale encrypted pages whose markdown is gone.
     keep_html = {f"{b['date']}.html" for b in briefs}
     for html_path in REPO_BRIEFS_DIR.glob("*.html"):
         if html_path.name not in keep_html:
             html_path.unlink()
 
-    for i, brief in enumerate(briefs):
+    for brief in briefs:
         older, newer = neighbors(briefs, brief["date"])
-        payload = {
-            "page": "brief",
-            "title": brief["title"],
-            "brief": brief,
-            "prev": older,
-            "next": newer,
-        }
+        payload = encrypt_payload(
+            "brief",
+            {"title": brief["title"], "brief": brief, "prev": older, "next": newer},
+            key,
+        )
         page = REPO_BRIEFS_DIR / f"{brief['date']}.html"
-        page.write_text(shell_html(encrypt_payload(payload, key)), encoding="utf-8")
+        page.write_text(shell_html(payload, kdf), encoding="utf-8")
 
     feed_file = Path(os.environ.get("GHOST_BRIEF_FEED") or (ROOT / "feed.xml"))
-    write_feed(feed_file, briefs, now)
+    write_feed(feed_file, briefs, now, key)
     strip_plaintext_sources()
-    print(f"Wrote {len(briefs)} encrypted brief(s), index.enc, feed, and robots.txt")
+    print(f"Wrote {len(briefs)} field-encrypted brief(s), index.enc, feed, and robots.txt")
 
 
 if __name__ == "__main__":

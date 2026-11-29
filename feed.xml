@@ -1,42 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Ghost Daily Brief</title>
+    <title>•••</title>
     <link>https://alfapigeon.github.io/ghost-briefs/</link>
-    <description>Daily morning briefs on AI agents, AI/ML, VR, and cybersecurity.</description>
+    <description>•••</description>
     <language>en</language>
-    <lastBuildDate>Sun, 29 Nov 2026 19:06:52 +0300</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 19:21:25 +0300</lastBuildDate>
     <atom:link href="https://alfapigeon.github.io/ghost-briefs/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>Ghost Brief — 2026-11-29</title>
+      <title>kaubaBBDygKO96MIR//NBqNo8TMevD+JHOpydAxzD/bBAAjjD/sMjM8F</title>
       <link>https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29.html</link>
       <guid isPermaLink="false">https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29</guid>
       <pubDate>Sun, 29 Nov 2026 17:59:37 +0300</pubDate>
-      <description><![CDATA[<p><a href="https://alfapigeon.github.io/ghost-briefs/briefs/2026-11-29.html">Open styled brief →</a></p>
-<h3>⚡ Agent products</h3>
-<ul>
-<li><strong>Instinct runs a family agent inside iMessage/WhatsApp</strong><br>That pulls wish lists and receipts from email into a shared gift tracker without spoiling surprises.<br><a href="https://techcrunch.com/2026/10/05/instinct-brings-its-ai-agent-to-group-chats-even-for-friends-without-an-account/" rel="nofollow noreferrer">techcrunch.com →</a></li>
-<li><strong>MyClaw.ai reportedly hit 1.1M users in seven months</strong><br>Selling ready-made role-specific agent teams on always-on cloud computers.<br><a href="https://myclaw.ai/" rel="nofollow noreferrer">myclaw.ai →</a></li>
-</ul>
-<h3>🧠 AI/ML</h3>
-<ul>
-<li><strong>Levent Alpöge used Claude to produce a Lean proof</strong><br>Of the Riemann Hypothesis, verified by the Lean FRO and Mathlib teams.<br><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" rel="nofollow noreferrer">leanprover-community.github.io →</a></li>
-<li><strong>Stanford Hazy's "Plato's Key" moves facts</strong><br>Between 12 frozen LLMs with one rotation plus a scale, no weight updates.<br><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key" rel="nofollow noreferrer">hazyresearch.stanford.edu →</a></li>
-<li><strong>HN's top AI thread</strong><br>How you frame a task changes how Claude Code behaves.<br><a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" rel="nofollow noreferrer">xinyadu.github.io →</a></li>
-</ul>
-<h3>🛡️ Security tech</h3>
-<ul>
-<li><strong>Switzerland's NCSC confirmed AI agents broke into systems</strong><br>At Swiss organizations in four of five recent cases, including two successful attacks on critical infrastructure operators.<br><a href="https://thehackernews.com/2026/11/switzerland-confirms-ai-assisted.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
-<li><strong>North Korea-linked PolinRider has poisoned over 7,600 GitHub repositories</strong><br>Hiding a Python loader that fetches next-stage payloads from Ethereum transactions when a project is imported or built.<br><a href="https://thehackernews.com/2026/11/north-korea-linked-polinrider-poisons.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
-<li><strong>A public proof-of-concept for unauthenticated RCE</strong><br>In Cacti 1.2.31 (four HTTP requests via the guest account) was disclosed Nov 27<br>Maintainers have merged fixes into the 1.2.31, 1.2.x, and develop branches, with 1.2.32 forthcoming.<br><a href="https://thehackernews.com/2026/11/unpatched-cacti-zero-day-enables-rce-in.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
-<li><strong>1Password disclosed a breach</strong><br>Affecting its GitHub/CI environment and says customer vaults were not accessed.<br><a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="nofollow noreferrer">1password.com →</a></li>
-</ul>
-<h3>⚠️ CVEs to watch</h3>
-<ul>
-<li><strong>NFS2ROOT pre-auth heap overflow</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-99362" rel="nofollow noreferrer">CVE-2026-99362</a><br>Critical (CVSS 9.8)<br>Linux kernel NFS server<br>A reachable NFSv4.1/4.2 listener on TCP/2049 can yield remote root<br>Action: Update the kernel to 6.12.117, 6.18.61, or 7.3.2 (or later) and reboot, or restrict TCP/2049 until then.<br><a href="https://www.openwall.com/lists/oss-security/2026/11/28/2" rel="nofollow noreferrer">openwall.com →</a></li>
-<li><strong>Drupal Core installer access bypass</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="nofollow noreferrer">CVE-2026-136716</a><br>Critical<br>Drupal Core<br>Actively exploited and added to CISA's KEV catalog on Nov 27, that can let an unauthenticated attacker take over a site left in an unusual or incomplete install state<br>Action: Update Drupal to 10.6.23, 11.3.23, or 11.4.14 and run update.php.<br><a href="https://www.drupal.org/sa-core-2026-019" rel="nofollow noreferrer">drupal.org →</a></li>
-<li><strong>GeoServer unauthenticated remote code execution</strong><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="nofollow noreferrer">CVE-2026-120705</a><br><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="nofollow noreferrer">CVE-2026-129243</a><br>High (CVSS 8.6 / 8.8)<br>GeoServer<br>Actively exploited and can be chained to unauthenticated remote code execution<br>Action: Update GeoServer to 3.0.2, 2.28.6, or 2.27.7.<br><a href="https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html" rel="nofollow noreferrer">thehackernews.com →</a></li>
-</ul>]]></description>
+      <description><![CDATA[LiSeP7I/ov4uG7u+7lNw5R7dY+WG1EBBFE7dIhyp2WttsEmIKp5phZR1<br>
+0fuSTXFfbcOtQZCwYo6yBsr5B4lYqrwO73rCvh+U<br>
+MetGyRs4Vu96zN19tdTvDCEsijwKipQlqLWfudpcuUdxRwxb4M91ohD+ZyCx9yVnsqaId+uHs9DljvuG7NNAWvG/RdnB<br>
+qvsTNyV70fdPWQlvcsMGjL6tpQhkSzb4N+2Uq32IN1KEv7FLB2tENFBmVtkKRLflsI8l/AVkb7AbO0IIDp0u322BhryaclnzXLvnrX7VDXzYrkjdaqRLxDfvJgvshGOLKrmKs1Zt5ZgOcrf+3lCrC/oa6mcd0cuX36iqd7++bGx9yfop72vdDCwl+8GmKLTc7d9FtVD92/cdWNY5phQPq2zz8McxnL7D2Yw=<br>
+TP/gjtqxxqvOLPYVx3U+vM62JDVRNCBLt36LHPeeA2LYfoFenRBTMFA0/kCigczGcYPUIIhkbOfmEcmknLuEpdKjgmRbb7nTg5AdEuOubMND8tvVy5HnTg2HlKYt/aLk3zD7hPgaTyHcqX0OiocxmW7UoXj2EbuzzJ+zTmj3f292lw==<br>
+9V1L435hAIDuudV/9syz1myOKzzPFlVYl2m/jp6P<br>
+Q1kgjqgSnE8Dwjz+AIrJCuSeJYoj2wpHxxA2WV5W6gmRpVS1vKo0dGQjk05M3FEqODrN3CkJTNNgtnwXUbaBUKOlEt3BP3YjymYdmSuINumyF59A3cc2zzyjRPvp1Sf8N7Lu/08Yzy6tvVNqYOWuWLlPUDc=<br>
+IZF8J9+F5DN+gi8xEPWC8PqUVlJDriw9BvX8u6E14pCaxl3J83B+sbFkdyccZ0bub55ETHn3oUt+7ybY7BsOC/eGog==<br>
+UGq8S03yPPoYTn6GECzMKhADVQQQ/B9yUyR6/AXsaWe3APSgUHJzMOLGvQoCfQ0Ui5E31jxKWlZKTlDKLrFhW2vfAKqp35e2GMFww4SDCwGx1xfiDtYL+UnSQc7bJDGdUjTt8dYQXNX+ws+VtQeKF4/lssDIiLcPsEeSK/W3fruv4xuaZMLA/GDCuOBXXg==<br>
+RbjHswEkxsF+UsDFUmLHctf/5vlEXaF6F5Pm/yGZ/RztNA==<br>
+v3V5tr/6Vwbw4gakK0ComRdNVFOGO+fjzA==<br>
+Oaxz651nJc+5HO6uNjMUPXrzTjXsyG4zDUnfFxLWUy+S4BSPJMwTq2Xh7vWByLJAnb7TmpbZkeibW8HNOzKIPvQc95Ar7gPRRMVBASnw5hybXmEANWjgzNFf<br>
+/yiIQLjgNKK7Xv6ZlpeZDNtc8BrU<br>
+LBZydN2PfqpSCsv/tBttXHHr7Rb6oXCnRZjmzP+nOA5agi/ZQR0WFAV2u08g5U9e+41J9lkSHLyVZZkbpn9QhtSh<br>
+O0RzWg/XIIwXjOnEf0DRbJ1IzF/XAMslROQKt4ymdji0Ku1oDULi5J/B9wbq+X7nMgKJedMD+TKG+tPnyeIwdRTNJWDoYLd6CaaN7K5oxBqAZSJGwWinHgNUVeTdFJAvrnZR4KdcvuH5jHmluFAV4NercRCQDMbgrrNA4+yLw6ZHIul6n8ppHN8=<br>
+r1G+WhooGo2jUdWEMn0cz5i3sbDnG9yVQk1eQB2v4pzwShPQKrRYKhnoPxjaZBs9BVyOpTSCHvOsoGPR3z4HqbW08xcTaIWeqdffpA5P0KcNNuDlHQ==<br>
+ergk2RvM4d+qLS+Git4vupZOhZuVurOyE1gQaSQV4jb9JhN7ZlrS5dBmmpXj0Q==<br>
+KWx0nPolIUg7OxHiIDycl6OqIzuWwfy0LhBl99fUA+lVglNU2HDwio5LvpykKJ6BIwGuqcKNjjfmHgdy/54rVr3WAcYHph9MlriBL5ybIylVjPjuNuM=<br>
+OIqKGFKlPvqy7ODPxyvaybTCobpEYsh4Vzwcl9lCH8v0WBHH4kUKNhin1IfWaiAXzzj2e8r0T3hJ<br>
+t657WE29pE79zyMhVkNfK6y99eB1Fx6nOCYW3l8xS7pOq9HKwD12RmJg6oAVF2r2T58YVYxiwpKdkxlazQlSYnt/XIJI42RFQ1rHHxgzzACZ8+2s2U/AHjJupP49F/N6dGYyyHWzVgDiRo7wIt5/WFK0n7FGOyFBGm3SYQGFwFbgtEk=<br>
+Y68KgIwfPZ6tmWVD0PH7omYzX0CNnWeXo52G1hQtn371DOukSaJrNrwd5Er/reezGmvfPpGznjFOpEEWrnp7lXq6MfZ8sAW7b+f8bQ==<br>
+MxKKm94v1yY7XdIxQQfDbh+pIhxBB+OvnYCBBFByfmGDGmOJ4HQceuQ=<br>
+c+AH6PqG/USkWIPBtVKVcviXklHd1OZoutUFTKsmXbyUXJBJ12GYPLnuj+mlv2o17XG3HRYBzJ4CB0x70pbxQP+SfsmRW8xpT3jFyYRTwYkj5vi1akQjXCE=<br>
+WmUlO3zx53mEi1rwkeKE+ym/KAkSXAnGRnDn4w/RoWJKXw==<br>
+H3oKZz99MJ7/d4vzY86kTBOD4IVSqrmPhd3iLYh9NIAIuO0zSJuzQfQkKWm4LK2DLG1ZghOHWoHMEUCbBSdz1VzkXD0+3ij4EUmwszp12xHCzo0O2cgsB6M=<br>
+4XaoCYhfJEb5kpKYUYotGLmWZlHVRM7XuoGHcRZgKJvm3DDOc3bAQE8cXs3fW47Zz9mV+mOUruQJJ2vtqzMl6Dth0RJ/Rnr5<br>
+HQ7OIslJuYPjaAi02mhDxbe5HSOTPK9/oxtFkCIIBAVQ<br>
++MJgis5Q+lMpbAwUuqcXevejZYb6zFrx7j1WVXiTjjn/VZi7MPg+296hHiyj/1Idl+CHXFYelpyPXkg/GnycZnR81t/T<br>
+qtUx0P3l1QQOZr8eUSH12z0DdpTf2aBJyMQ/eGs=<br>
+DopjBIJMkRl8RPsAlELJ44jz6cDdngBA1rPGW0E32VazU4hdNOGu8Tc5smRic8rq90fvHoTFAYiAzVMY5KTp3+ORVUYMQri9wQ==<br>
+NM7Vp/352QGI8NTEwo709L8tj1Wnx4/a7O2CFykXajF7hNHOzq7GiKMAAmPAuRvj2/DdXHaHkB639fLoHUYHaawdb66ronRA6Ccmy6dqHJkL7hRLkAyKanoH69+euJN3pwUAujw+W0DOUzLPVZB6Z1oZ0/rBLK/3nMHV3Qqt9B7dnI8yH8y4OG00cSS/F4kI3FwlcTBLLnmNm0J7DupvR2LiHXJV7Td8ZBhv0qgLG1KtLWhod54UyqR8kDS8ZWOdmKFmlGI=<br>
+couycS11wl8+gdkBrQhUUmXEc7zzxjLDMK1U70lGN986uoBcdFWvZep1YKTh1wMRtZcYsvbhMKk1lYWmKjOCQnFA1pvJtdLq8kgiQPCb/2r6WgBPxtZO<br>
+A3cTyrV7+NS+fk71D0HfK37P2+vbwr1civuZR/f1TOUw<br>
+q4a/dV2fc7KddhV5PZ4qChRBb3DclK9YbRXOuu0O5betb9sLcpTvZiV+6ChWSkl76q6pi86s73Qb8etwFasBOnyQQxQiGubVec6QwltKaMFXHL3eBC08xidEfxCT+OBQe/bLR9Y28inkJbLhcaQxJMIpbBWhBljVf1YRfER+ZRYAlYK6CGaMzl8g0w==<br>
+vRbYKIG9xLxUjGzNGcZJsva6amQsUc8dHTE+5Gh/BAM/2j5XMkAkwjw6o3NP49e4GGPhh2PPoD/mHSNLnNrSfTv3q76ojBR4aw5PEIt+nsuAhpzRZTUBPy0=<br>
+fiO0t0WgNshic3KJ4zrjf0i1P1Zoj6cwhnidOTFz57fPmwRjXw1mXjx9PHYIbrZ7avYM1K7cCUkHqEoDgfVwRDCo9ZwXN0MZbV2g09nyS7frRv2a/qFLC9jmhR1VS7qRLAOoJnayTDJs7/xNoB56In75SI5Kz3N+Z1q9UzTweMNhemXhEbrTQ28AkEk6ernVcOmRGCiUvy2sYunGqahTa9/ZUNA2uVtnuhDLduqNyXtWLk2nK05r00jy0oydCJGHodLZbMmZ4uX/c8XtmfNx84aj<br>
+BiejKeeEGjlU1n9wPbuZR6MG+mdGTJ7SW09gFiBYla5672zZ2nYyTSSWyR6LZ3HFTGSZ5ZDtegR+ThZkxXqjyiOCginT7aFje3c/Z+ioxOas3VIPYA8n+X6lDOU=<br>
+7gMJsb7HtpM0+ly3sy5ngjsZAvWpT0+7ZY6/xfdfjFxG<br>
+3C/3OusL6ZvJF1VTfy/O26euIPXR/fSKtHYevFTOU3UO3GBvpSDcdc5GKSTJwvaYjhvbdLgP9pHx8uZnzFOtxwXWCDnBGeMt2E1gy3fF49BXaL9A5DzGQ474jLbP4bnEiBn/kzDosRMJAwSHUon38unJ5XFwnIGsMM5gCFmAx2l1e4i/C9wD<br>
+zT9oP6ivkHcd2p88Kx4u870g4pI5dKShQnzzkn2m0KHI9z9QkcyK/ZpAfE2maPVT4JHe+V/dMLR3KwxAanGF9us=<br>
+d2abqt7GlA4/e3WkvBeDjdgb6J17Vq80sHqJekffBpC86o+Udfos78TfxWOSVtj4SM6ALqn4W6cBKlT7z/+LveXNw4qV+3yQ1vMj4h1Sy8kO2poCZvY9Sv8/DYqHjhrRaXav6CQL1sL07NybYODyxLTcqvXW2WJl3ScgPJoiCKWJ7KQ4xB2w22F7NBfFe73unv24wdJ0L3Jgc5Yq5OFqLwObOIMEC99JKsGWQ7banShb5Le5m8uWKtvx3SuE6MXWRPVXUsstP0oU8tmtIUHxBc1JTZiH3sdpCIcDDBCYRO/8zv93ZXAxAA8HT03iH0vTS+NY331nIg==<br>
+RedxxwXqMJkS0k7ax6K7umU2BTkfGOGEO2HzJZ9OgKVxG/f2cr/xSDbV7wJxKhU2YNZebC4a6WfOCn0TgqRUUZSdiY65SiggW04fXoFNGvAxxwGVn4wTrNwfVnfJIg==<br>
+6mK+8plhTlcY/0WA0TvzLxNJlngSDeglDcywDNCk1TbL<br>
+GFKrM33FCOk251JeuUoPUsuyaJiQvlEiSptmy1lXUhB7ShQC7C0ekGwoptv3okogYcD0j/3+3y//un1YOcV6637sVTn25eEI3t+vI6W+j1gnterfaPT+YDz7BbrjvWw=<br>
+p/SCURLrHTdgU9/LBkGIPQv1zxWSxuoiQecD6B+weeGmfPCqR7keoAcjp4T+mdAIqRJaj4WwUYXtOHih1pX6bUwtduLjpPxwA9UWGDh+WWVks8AfPCY6w2ZVtJwRgtzeSpom7/EA8MbSbHM0Q1JEwE6RZYA=<br>
+2Nfr2iRLGDn3/E8jGiadMyezgMyc4NxAe7S8cZrlBuOwpxDrv9E7b5TIqYM=<br>
+P3cVxsAYiDWN47w7x6kc8Nhn9XSSaq2yULIPwwBoR0mdBodj5M/73SGEPyXpMtn+Ni0NskNr7CYTpsb4mISTHuDLW5WMiTDTS331qrLggbsBJxvb4sht3tCrXpl1mUIfOC5wG4erHKuV2aB19KM/2E7/dkAHhHwziSP4ww==<br>
+NdyS+utF+oNbemW0Gr/FLgGpUAyr3H0+NPTqamybJU3IhnkARfv4QEvD6QB5o+f0PNCchgLNiebII8CExsLxGT3TLYHg/PWlq1pDZc9rmw==<br>
+0aDO0ooVch3gAO3Zdg5MNcTrVvyUQChZxlaMn5E=<br>
+AvJUlA7FfpF0j1p+YGtTzLleka7JKfYoqkq2ijf2PnhRIbbbLNyyEw51nCoejvCLVz0O9ZubbxUh98HOmgcqwXoZmW2Gid0038Om2GrVfwPKE0x20W8VrAAaSTqR6xA=<br>
+YOUB3qRwNd3uE8A6wlUXW1S5JXfe4nYR8EKNONo=<br>
+EGLSSGXaXfmeKdEFcIVY0mJPO+yz9GPXFlaazsA7yHVd3A47WtZnyUxKbw4caJg=<br>
+hxo1O/kTjtXNOpYslzSXFBCPxxoBDk5IjCS429zVU07Xi4R2GC7MYoRpCZl4slxYCQirHRBvEvs9mqLKq7520svgfSuEU8XCrbobiGGNSNACZ7m05I7QfpFGKwepuvPiecztdl4s5xvVFDb3+1vAm5ZEg3buUIgtcf7z/9qCpP9f5LaOTyVWDxT/dKHhigeVmLoiW8HsCYgT0Spy+EC+AYBt57Fqdx6aRkj1jVkM8lykgwj4Y5WZw16XumYjwR7v+b6HDq9uqEzHlii1K5IQOhsASXubB4AYmY4cFfViFMUAUriL0YDh1+wAPFYptyXTcYeSwYDUx30JS6x3EWK9KGXknr8RtrtBsl9foSxh9lsaWbnvB0NQrqL0l2dOV88FGbd+EkbK6AN/KC8=<br>
+PsgDS7l6IRYmPmQ8EGcv7cQB8ru+TkqagC3BsMffuq/OwRsPzhKJPTyH69auPxApnld13my5X7OkXtM+i4rwSrDwtW4nuQe3S+pL7mjAGhUQGWBCIevZmf1N5V069C2UQbs6NrKhf6vACJVRqnUiII6chghSIU41<br>
+bxk7cAqwANawZSEMgw+RAswUddGjnsoWtyuKlYilkRbozsIuD0Jv<br>
+LFHwY4brUcshb3i8FazStAH/FmKrCBYN<br>
+5zAAp9z8JiEqrzleVV9U2g6gT+HPr02GSxtR1pSIFhhi9uB0bSk2/ZtMsQHWt6Z0tQ14I3U05KeiDPs8t0ym6h5AtEi0LdvK<br>
+pqbOklywOMearggFeI8sqA2LiDjq84AbLCT/ew==<br>
+4ehqwz3KNv0KtU8JLIOhbbbAi8ka5Uw8sJcGgswqOzrbyBj/sgUXqCZOEp//XTAN5keOWimCIqFIMQGi7T0vWSX+mJ/vcprrrm3nRydHIsf3iQ==<br>
+JcJbKIO9VPDwwEb0xy6Vzh0+jFI6ObmMVtAiHYNr<br>
+nAZoKsWrRu4e6rAQioKJa2hYxUO9Dpw4KHXIQOLM0b0aLiw4LO6Nke+lA5I255Ei77cH<br>
+H19zz4NdSHhTrKQ/nS7qUJ9pYbKUZH94cy7naq7sY4IpVu3zUvchoOfu+L0RdiWTZ3Bq3PK8voAl7MyebIZ0hLx2CFyObk7u4gKrDYweOeZz+23F8KNVhzAFkE8FGQz0bu0qnFcrFzO8nNYywQ1iRbpCftN4C1xkPg8S9rPjZKQ5x+ekwPQ5xSnFO+M4Y8YB+UiLnZfmE65YQR/hvHB8CUKFkjXXfdpFoI1WF4nUcBeze7OK5A2wD670w3WwZXk9U+5zxBfjQzmK3ZsNFhbrrHA3xNxvGwTY6BiVxZlW5Heu5A/sci5RrTNlB4zfYrE9r/x3XcMZiXXv7zyXoVTbrVLRAevUMriYL2pkQllTlzuBdzJluSGLPv8Tbelew2A37kUy7lQlewZOHbjiATiuTFJH+wVs73D1PHNUEWpeZqDHK9QZWB4=<br>
+4tpRfWzU6GxUQH1rq74R0/VY9UNhsofroH2SXXbmoeoRtCMmwOqq4kwIVRdBmGNQXdiWmWiT5LSfL0FsqfPW4ZuEnu2uNG2HjwyCd0snB7KA<br>
+NXDgc4xgrQu1/53sbP1vXstW6nV8DEYuGJDK<br>
+fke0Ft9trPT8i2es79RngT7fqx5nEb/8<br>
+Bo4zm1sZqgyHd6H/iRQvKsoMuwux6jHrpLusRURG+hjxTURpZ491arln9AreELAsQuEchoB7cg==<br>
+PuvYX5M/TaJcqCGqrhqKV/p0CfKs/5Xe1t8=<br>
+cRGIc4RkWRSxJDZShqKf5SasfzF7jNDzTlFikWMH/zfEoaFqsxGPh7LbKglVGNg6mr2+hX9uGXk6b47lZWA/HZotlPjhEOFKPNJtCS+jymh9Kj4YZyumBAGiGOUWH7hNUy1yar5229Tq3/iHPoHwOgZuubwmDB+NIfUHgoxGWHsqM1nsOgnWWo0Y9zRUMYahkhbiClp15ADDGwjMfGbU18IXugBd7Ydpa8VotkGfH4Zs2B/caOY=<br>
+wdV5mPY74394MtfHX5NdH4+1izW/+c9bvhFHzCiDqg==<br>
+KLSzDY76Ph9oq9ojSEMj4HOLQV7rmCThENQXa8IZHGlZlpNIZKiNaboGNYvHFf++4gAyDvb+FVBZFckK4ZhT<br>
+BnPO23TiEuisQbswjfSVbLJcW0hBjpqzAEh/styiTGo7zCEvswo6Eo8paDyZPrlYkc/I90N1SP1DrwLap5nIFMzZ2x0x6ci21ab9VtQ5DBJOm/d4A7JdNRtx9QrmaSNOgMRglx+O3bTSxo3CxVmtUrAQiyNkp6ot+D6ZiSgDo453sF0/jMgwcqhED9Yqy/I1hr1M0UCEezDlaS9cMMuJJWcVIvvkCExBUAiD0qvo7MUrm+B+929d/80tpZbeGy1Ud3sRdCQykGQ+PHvPkzu486Ykec7y0r+2hxC/L16RdRNMWrcOg1JxPBA8NsPZ2xPEZLzxpGvYldPAAPzxJ82pJDtDfLpCoHSaCjwCt3Mfsuw9MpV4z9WXcNpg5A==<br>
+dCvIKKAtSfmGanWsq4Uz1q7KANkw3outZqdBpo1Ro//GNCTbCIXTJnlHKqCWAMa1Q0sNRjCo9UjewEUWtQ==<br>
+iWsV3daNSwNHyopUHgPJi7JBqsRhJ/go3g==<br>
+urzC+WvwJy2LID7gaEQKeQfvRrY=<br>
+76gFeZYaP/G/bQiIlZ+zG0fUDFfDw+zc68t3km9wF9PZhRoz4rUkTdsCTwLHwDFAlpevH7M8j0CX7qnhJ6JFOTLhLbsAoGCGdHjhv4MbyZqOw70eNTDxE9YhBFNX<br>
+Ek705mZUAZf1VlwcjQ25H9wJCZ3qrlUnIjFuPfOL9vFY<br>
+OIOIFoG973LwlJuzQH69G6mPfpPA2K6fQpNESyRmxttlABpctnB6VwAiLGuMbutdkd0zIldzchceBrySQtIU5M94LBHElQba5tN/mG5lYrgmGPeRf0nQlBIp9ncmWA==<br>
+ZIDButB7xf33/FPJovrEHQdldMBAW99YVmW6M0r3og==<br>
+HXlmzON8uZx5J5ZiSkXNcKJjELnA3uMKWB2y5mBQwA==]]></description>
     </item>
   </channel>
 </rss>

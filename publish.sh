@@ -8,15 +8,15 @@ cd "$SCRIPT_DIR"
 
 PRIVATE_DIR="${GHOST_BRIEFS_PRIVATE:-/workspace/ghost-briefs-private}"
 PRIVATE_BRIEFS="$PRIVATE_DIR/briefs"
-KEY_FILE="${GHOST_BRIEFS_SITE_KEY:-$PRIVATE_DIR/site.key}"
+PASSPHRASE_FILE="${GHOST_BRIEFS_PASSPHRASE:-$PRIVATE_DIR/passphrase}"
 
 usage() {
   echo "Usage: $0 <markdown-file> [title]" >&2
-  echo "  Converts the markdown brief to an encrypted HTML shell, upserts" >&2
+  echo "  Converts the markdown brief to field-encrypted HTML, upserts" >&2
   echo "  today's RSS item (Europe/Istanbul date), saves the markdown to" >&2
   echo "  ${PRIVATE_BRIEFS}/YYYY-MM-DD.md, writes the styled (encrypted)" >&2
   echo "  brief page and briefs/index.enc, keeps the newest 60 items," >&2
-  echo "  then commits and pushes. The RSS feed stays plaintext." >&2
+  echo "  then commits and pushes. The RSS feed is encrypted too." >&2
   exit 2
 }
 
@@ -51,8 +51,8 @@ while IFS= read -r pat; do
   fi
 done < "$BLOCKLIST"
 
-if [[ ! -f "$KEY_FILE" ]]; then
-  echo "error: site key missing ($KEY_FILE); refusing to publish" >&2
+if [[ ! -f "$PASSPHRASE_FILE" ]]; then
+  echo "error: passphrase file missing ($PASSPHRASE_FILE); refusing to publish" >&2
   exit 1
 fi
 
@@ -79,13 +79,12 @@ export GHOST_BRIEF_DATE="$DATE"
 export GHOST_BRIEF_MD="$MD_DEST"
 export GHOST_BRIEF_FEED="$SCRIPT_DIR/feed.xml"
 export GHOST_BRIEFS_PRIVATE="$PRIVATE_DIR"
-export GHOST_BRIEFS_SITE_KEY="$KEY_FILE"
+export GHOST_BRIEFS_PASSPHRASE="$PASSPHRASE_FILE"
 
 python3 "$SCRIPT_DIR/generate.py"
 
-# Drop leftover plaintext sources from the public tree (generate.py also
-# unlinks them; git rm keeps the index in sync if they were tracked).
-git rm -f --ignore-unmatch -- briefs/*.md briefs/index.json >/dev/null 2>&1 || true
+# Drop leftover plaintext sources and the old embedded key from the public tree.
+git rm -f --ignore-unmatch -- briefs/*.md briefs/index.json assets/k.js >/dev/null 2>&1 || true
 
 # Scan every public file (not just today's markdown) before it can be committed.
 scan_fail=0
@@ -103,6 +102,21 @@ done < <(find "$SCRIPT_DIR" -type f ! -path "$SCRIPT_DIR/.git/*" ! -path "$SCRIP
 if [[ "$scan_fail" -ne 0 ]]; then
   exit 3
 fi
+
+# Refuse if the passphrase itself leaked into the public tree.
+# Use the file as a fixed-string pattern so the value is never printed.
+if grep -Frl --exclude-dir=.git --exclude-dir=__pycache__ -f "$PASSPHRASE_FILE" "$SCRIPT_DIR" >/tmp/gb-pass-leak.files 2>/dev/null; then
+  # grep -f may match empty lines; keep only real file hits excluding the passphrase path itself
+  if [[ -s /tmp/gb-pass-leak.files ]]; then
+    echo "error: a public file appears to contain the passphrase; refusing to publish." >&2
+    while IFS= read -r leaked; do
+      echo "  $leaked" >&2
+    done < /tmp/gb-pass-leak.files
+    rm -f /tmp/gb-pass-leak.files
+    exit 3
+  fi
+fi
+rm -f /tmp/gb-pass-leak.files
 
 # Commit only if the feed or brief actually changed.
 git add -- "feed.xml" "index.html" "robots.txt" ".nojekyll" ".gitignore" "README.md" "publish.sh" "generate.py" "assets" "briefs"
