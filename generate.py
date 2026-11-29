@@ -259,10 +259,10 @@ def short_date(date_str: str) -> str:
 
 
 def font_links() -> str:
-    return """  <link rel="preconnect" href="https://fonts.googleapis.com">
+    return f"""  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/style.css">"""
+  <link rel="stylesheet" href="{SITE}/assets/style.css">"""
 
 
 def render_brief_page(brief: dict, prev_brief: dict | None, next_brief: dict | None) -> str:
@@ -299,21 +299,21 @@ def render_brief_page(brief: dict, prev_brief: dict | None, next_brief: dict | N
     older, newer = prev_brief, next_brief
     if older:
         older_html = (
-            f'<a href="{html.escape(older["date"], quote=True)}.html" rel="prev">'
+            f'<a href="{SITE}/briefs/{html.escape(older["date"], quote=True)}.html" rel="prev">'
             f'← {html.escape(short_date(older["date"]))}</a>'
         )
     else:
         older_html = '<span class="gone">← No earlier brief</span>'
     if newer:
         newer_html = (
-            f'<a href="{html.escape(newer["date"], quote=True)}.html" rel="next">'
+            f'<a href="{SITE}/briefs/{html.escape(newer["date"], quote=True)}.html" rel="next">'
             f'{html.escape(short_date(newer["date"]))} →</a>'
         )
     else:
         newer_html = '<span class="gone">No later brief →</span>'
     nav = f"""    <nav class="day-nav" aria-label="Other days">
       {older_html}
-      <a href="../">All briefs</a>
+      <a href="{SITE}/">All briefs</a>
       {newer_html}
     </nav>"""
 
@@ -324,22 +324,22 @@ def render_brief_page(brief: dict, prev_brief: dict | None, next_brief: dict | N
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="Ghost Daily Brief for {html.escape(when)}.">
-  <link rel="alternate" type="application/rss+xml" title="Ghost Daily Brief" href="../feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Ghost Daily Brief" href="{SITE}/feed.xml">
 {font_links()}
 </head>
 <body>
-  <a class="skip" href="#brief">Skip to brief</a>
+  <a class="skip" href="{SITE}/briefs/{html.escape(date, quote=True)}.html#brief">Skip to brief</a>
   <div class="wrap">
     <header class="site-header">
       <div>
-        <p class="page-kicker"><a href="../">← All briefs</a></p>
+        <p class="page-kicker"><a href="{SITE}/">← All briefs</a></p>
         <p class="eyebrow">{html.escape(when)}</p>
         <div class="brief-hero">
           <h1 id="brief">{html.escape(title)}</h1>
         </div>
       </div>
       <div class="header-actions">
-        <a class="btn" href="../feed.xml">RSS feed</a>
+        <a class="btn" href="{SITE}/feed.xml">RSS feed</a>
       </div>
     </header>
 {chr(10).join(sections_html)}
