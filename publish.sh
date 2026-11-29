@@ -29,6 +29,22 @@ fi
 # Resolve to an absolute path before any further cwd assumptions.
 MD_SRC="$(cd "$(dirname "$MD_SRC")" && pwd)/$(basename "$MD_SRC")"
 
+# --- Privacy guard: refuse to publish if the brief matches any private blocklist pattern.
+# The blocklist lives outside this public repo (override with GHOST_BRIEFS_BLOCKLIST).
+BLOCKLIST="${GHOST_BRIEFS_BLOCKLIST:-/workspace/ghost-briefs-private/blocklist.txt}"
+if [[ ! -f "$BLOCKLIST" ]]; then
+  echo "error: privacy blocklist missing ($BLOCKLIST); refusing to publish" >&2
+  exit 3
+fi
+while IFS= read -r pat; do
+  [[ -z "$pat" || "$pat" == \#* ]] && continue
+  if grep -qiP -- "$pat" "$MD_SRC"; then
+    echo "error: brief matches a privacy pattern; refusing to publish. Remove personal info and retry:" >&2
+    grep -niP -- "$pat" "$MD_SRC" >&2 || true
+    exit 3
+  fi
+done < "$BLOCKLIST"
+
 command -v python3 >/dev/null || { echo "error: python3 is required" >&2; exit 1; }
 command -v git >/dev/null || { echo "error: git is required" >&2; exit 1; }
 
